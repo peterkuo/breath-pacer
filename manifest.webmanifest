@@ -1,0 +1,23 @@
+{
+  "name": "Breath Pacer",
+  "short_name": "Breath Pacer",
+  "description": "Calm 4-7-8, Box, Coherent, and Wim Hof breathing pacer with gentle audio and haptics. Works offline.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f3ed",
+  "theme_color": "#f4f3ed",
+  "icons": [
+    {
+      "src": "./icons/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

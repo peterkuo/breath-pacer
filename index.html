@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f4f3ed">
+  <meta name="description" content="Breath Pacer — calm 4-7-8, Box, Coherent, and Wim Hof visual breathing guide with gentle sound and haptics. Zero ads, offline ready.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Breath Pacer">
+  <meta property="og:description" content="Calm 4-7-8, Box, Coherent, and Wim Hof visual breathing guide with gentle sound and haptics. Zero ads, offline ready.">
+  <title>Breath Pacer</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <div id="errorBanner" class="error-banner" role="alert" hidden>
+    <span id="errorText" data-text="errorFallback">Something unexpected happened.</span>
+    <button id="errorReset" type="button" data-text="resetSettings">Reset settings</button>
+  </div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-row">
+        <strong id="appTitle" data-text="appName">Breath Pacer</strong>
+        <span class="meta-line" dir="ltr">
+          <small id="version">v001</small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <button id="help" class="icon-btn" type="button" aria-label="Help" aria-haspopup="dialog" title="Help (?)">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2.1-2.4 3.6"></path>
+            <circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mode-tabs" role="tablist" aria-label="Breathing patterns" id="modeTabs">
+      <button id="mode478" class="mode-tab" type="button" role="tab" data-mode="478" aria-selected="true" data-text="mode478Short">4-7-8</button>
+      <button id="modeBox" class="mode-tab" type="button" role="tab" data-mode="box" aria-selected="false" data-text="modeBoxShort">Box</button>
+      <button id="modeCoherent" class="mode-tab" type="button" role="tab" data-mode="coherent" aria-selected="false" data-text="modeCoherentShort">Coherent</button>
+      <button id="modeWimhof" class="mode-tab" type="button" role="tab" data-mode="wimhof" aria-selected="false" data-text="modeWimhofShort">Wim Hof</button>
+    </nav>
+
+    <section class="stage" aria-live="off">
+      <p id="modeSubtitle" class="mode-subtitle" data-text="mode478Desc">Wind down &amp; sleep · 4-7-8 s</p>
+
+      <div id="pacerArea" class="pacer-area" role="button" tabindex="0" aria-label="Start breathing session">
+        <div class="ring-glow" id="ringGlow" aria-hidden="true"></div>
+        <div class="ring-mid" id="ringMid" aria-hidden="true"></div>
+        <svg class="ring-progress-svg" viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="ring-track" cx="120" cy="120" r="106"></circle>
+          <circle class="ring-arc" id="ringArc" cx="120" cy="120" r="106"></circle>
+        </svg>
+        <div class="ring-core" id="ringCore">
+          <span id="phaseLabel" class="phase-label" data-text="phaseReady">Ready</span>
+          <output id="phaseValue" class="phase-value" dir="ltr">4</output>
+          <span id="phaseHint" class="phase-hint" dir="ltr">4 · 7 · 8 · 0</span>
+        </div>
+      </div>
+
+      <div class="session-strip" id="sessionStrip">
+        <span id="sessionProgress" class="session-progress" dir="ltr">Round 0 / 4</span>
+        <span id="sessionMeta" class="session-meta">~1 min 16 sec</span>
+      </div>
+
+      <p id="safetyNote" class="safety-note" hidden data-text="wimhofSafetyInline">Practice seated or lying down. Never in water or while driving.</p>
+    </section>
+
+    <footer class="controls" aria-label="Session controls">
+      <button id="soundToggle" class="side-btn" type="button" aria-pressed="true" aria-label="Sound">
+        <svg id="iconSoundOn" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5 6 9H3v6h3l5 4V5z"></path>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+          <path d="M18.8 5.8a9 9 0 0 1 0 12.4"></path>
+        </svg>
+        <svg id="iconSoundOff" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden>
+          <path d="M11 5 6 9H3v6h3l5 4V5z"></path>
+          <path d="m16 9 5 6"></path>
+          <path d="m21 9-5 6"></path>
+        </svg>
+      </button>
+
+      <button id="primaryAction" class="primary-btn" type="button" data-text="start">Start</button>
+
+      <button id="resetBtn" class="side-btn" type="button" aria-label="Reset" disabled>
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+      </button>
+    </footer>
+    <p id="statusLine" class="status-line" role="status" aria-live="polite"></p>
+  </main>
+
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-header">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" class="icon-btn" aria-label="Close">×</button>
+    </form>
+
+    <div class="dialog-top-bar">
+      <label class="field-inline" for="language">
+        <span data-text="language">Language</span>
+        <select id="language" aria-label="Language"></select>
+      </label>
+      <button id="shareBtn" class="secondary-btn share-btn" type="button" data-text="shareSettings">Share preset link</button>
+    </div>
+
+    <section class="panel-group" aria-labelledby="prefsHeading">
+      <h3 id="prefsHeading" data-text="prefsTitle">Session preferences</h3>
+
+      <div class="pref-grid">
+        <label class="pref-row" for="roundsInput">
+          <span data-text="roundsLabel">Rounds</span>
+          <input id="roundsInput" type="number" min="1" max="20" step="1" value="4" inputmode="numeric">
+        </label>
+
+        <label class="pref-row" for="soundStyle">
+          <span data-text="soundStyleLabel">Audio cue</span>
+          <select id="soundStyle">
+            <option value="bowl" data-text="soundBowl">Warm bowl</option>
+            <option value="tone" data-text="soundTone">Soft chime</option>
+            <option value="off" data-text="soundOff">Silent</option>
+          </select>
+        </label>
+
+        <label class="pref-row" for="hapticsToggle">
+          <span data-text="hapticsLabel">Haptic rhythm</span>
+          <input id="hapticsToggle" type="checkbox" checked>
+        </label>
+
+        <label class="pref-row" for="wakeLockToggle">
+          <span data-text="wakeLockLabel">Keep screen awake</span>
+          <input id="wakeLockToggle" type="checkbox" checked>
+        </label>
+
+        <label class="pref-row" for="themeSelect">
+          <span data-text="themeLabel">Appearance</span>
+          <select id="themeSelect">
+            <option value="light" data-text="themeLight">Warm light</option>
+            <option value="dark" data-text="themeDark">Night dark</option>
+            <option value="system" data-text="themeSystem">Follow system</option>
+          </select>
+        </label>
+
+        <label class="pref-row" for="startupMode">
+          <span data-text="startupLabel">On launch</span>
+          <select id="startupMode">
+            <option value="last" data-text="startupLast">Resume last preset</option>
+            <option value="default" data-text="startupDefault">Always start on 4-7-8</option>
+          </select>
+        </label>
+      </div>
+
+      <details id="customPatternBox" class="sub-details">
+        <summary data-text="customPatternTitle">Custom pace (seconds)</summary>
+        <div class="custom-grid">
+          <label for="inhaleInput"><span data-text="phaseInhale">Inhale</span><input id="inhaleInput" type="number" min="1" max="20" step="0.5" value="4" inputmode="decimal"></label>
+          <label for="holdInInput"><span data-text="phaseHold">Hold</span><input id="holdInInput" type="number" min="0" max="20" step="0.5" value="7" inputmode="decimal"></label>
+          <label for="exhaleInput"><span data-text="phaseExhale">Exhale</span><input id="exhaleInput" type="number" min="1" max="20" step="0.5" value="8" inputmode="decimal"></label>
+          <label for="holdOutInput"><span data-text="phaseHoldOut">Rest</span><input id="holdOutInput" type="number" min="0" max="20" step="0.5" value="0" inputmode="decimal"></label>
+        </div>
+        <div class="inline-actions">
+          <button id="applyCustomBtn" class="secondary-btn" type="button" data-text="applyCustom">Apply custom pace</button>
+          <button id="resetPresetBtn" class="secondary-btn" type="button" data-text="restorePreset">Restore default</button>
+        </div>
+      </details>
+      <p class="hint-text" data-text="hapticsAndAudioHint"><strong>iOS &amp; screen note:</strong> Vibration works on supported Android browsers. If silent mode is on or you switch apps, audio pauses cleanly and your session stays where you left off.</p>
+    </section>
+
+    <section class="panel-group" aria-labelledby="historyHeading">
+      <h3 id="historyHeading" data-text="statsTitle">Practice log</h3>
+      <div class="stats-grid">
+        <div class="stat-cell"><strong id="statToday" dir="ltr">0</strong><span data-text="statToday">Today</span></div>
+        <div class="stat-cell"><strong id="statTotal" dir="ltr">0</strong><span data-text="statSessions">Sessions</span></div>
+        <div class="stat-cell"><strong id="statMinutes" dir="ltr">0</strong><span data-text="statMinutes">Minutes</span></div>
+        <div class="stat-cell"><strong id="statStreak" dir="ltr">0</strong><span data-text="statStreak">Day streak</span></div>
+      </div>
+      <ul id="recentLog" class="recent-log"></ul>
+      <div class="backup-actions">
+        <button id="exportJsonBtn" class="secondary-btn" type="button" data-text="exportBackup">Export JSON backup</button>
+        <label class="secondary-btn file-btn" for="importJsonInput" data-text="importBackup">Import JSON backup</label>
+        <input id="importJsonInput" type="file" accept="application/json,.json" hidden>
+        <button id="clearLogBtn" class="danger-link-btn" type="button" data-text="clearLog">Clear log</button>
+      </div>
+      <p class="hint-text" data-text="privacyHint">All logs and settings stay strictly <strong>on this device</strong>. No account, no cloud upload, no ads.</p>
+    </section>
+
+    <section class="panel-group guide-copy" aria-labelledby="guidePatternsHeading">
+      <h3 id="guidePatternsHeading" data-text="guidePatternsTitle">Breathing methods</h3>
+      <p data-text="guide478"></p>
+      <p data-text="guideBox"></p>
+      <p data-text="guideCoherent"></p>
+      <p data-text="guideWimhof"></p>
+      <p data-text="guideShortcuts"></p>
+    </section>
+
+    <!-- web:install -->
+    <section class="panel-group">
+      <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+      <p data-text="browserUpdates"></p>
+      <span id="updateStatus" role="status"></span>
+      <a id="offline" href="./offline.html" download="breath-pacer.html">
+        <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+      </a>
+      <p data-text="downloadHelp"></p>
+      <details id="versions">
+        <summary data-text="pastTitle">Version history</summary>
+        <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+        <p data-text="pastHint"></p>
+        <p id="versionNotice" role="status" hidden></p>
+        <ul id="pastVersions"></ul>
+        <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+      </details>
+      <h3>iPhone / iPad</h3>
+      <p data-text="installApple"></p>
+      <h3>Android</h3>
+      <p data-text="installAndroid"></p>
+    </section>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=breath-pacer&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">View more apps by TaiOne ↗</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" class="toast-undo" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>
