@@ -1,0 +1,4725 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f4f3ed">
+  <meta name="description" content="Breath Pacer — calm 4-7-8, Box, Coherent, and Wim Hof visual breathing guide with gentle sound and haptics. Zero ads, offline ready.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Breath Pacer">
+  <meta property="og:description" content="Calm 4-7-8, Box, Coherent, and Wim Hof visual breathing guide with gentle sound and haptics. Zero ads, offline ready.">
+  <title>Breath Pacer</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --bg: #f4f3ed;
+  --surface: #fbfaf5;
+  --ink: #24312b;
+  --muted: #56665e;
+  --accent: #2f5d50;
+  --accent-ink: #f8f7f2;
+  --accent-soft: #d7e5df;
+  --ring-track: #dedcd1;
+  --ring-phase: #2f5d50;
+  --line: #dfddd2;
+  --chip-bg: #e7e5da;
+  --danger: #8e3b34;
+  --radius: 14px;
+  --tap-min: 44px;
+  --top-gap: 40px;
+  font: 100%/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: light;
+}
+
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(40px, 6svh, 72px); }
+}
+
+@media (max-height: 500px) {
+  :root { --top-gap: 28px; }
+}
+
+:root[data-theme="dark"] {
+  --bg: #131917;
+  --surface: #1b2421;
+  --ink: #e4ebe6;
+  --muted: #9ab0a4;
+  --accent: #5e9b87;
+  --accent-ink: #0f1714;
+  --accent-soft: #203730;
+  --ring-track: #26332e;
+  --ring-phase: #76b6a0;
+  --line: #293631;
+  --chip-bg: #222e2a;
+  --danger: #e0827a;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --bg: #131917;
+    --surface: #1b2421;
+    --ink: #e4ebe6;
+    --muted: #9ab0a4;
+    --accent: #5e9b87;
+    --accent-ink: #0f1714;
+    --accent-soft: #203730;
+    --ring-track: #26332e;
+    --ring-phase: #76b6a0;
+    --line: #293631;
+    --chip-bg: #222e2a;
+    --danger: #e0827a;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+    max(16px, env(safe-area-inset-right, 0px))
+    max(18px, env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.error-banner {
+  position: fixed;
+  inset: max(8px, env(safe-area-inset-top, 0px)) 12px auto 12px;
+  z-index: 60;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--danger);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 8px 24px #0002;
+}
+
+.app-shell {
+  width: min(100%, 34rem);
+  min-width: 0;
+  min-height: calc(100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - max(18px, env(safe-area-inset-bottom, 0px)));
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: clamp(8px, 1.8vh, 18px);
+  align-content: space-between;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 2px;
+  min-width: 0;
+}
+
+.brand-row strong {
+  font-size: 1.12rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.meta-line {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  white-space: nowrap;
+  user-select: text;
+}
+
+.beta-tag {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.byline {
+  font-size: 0.82rem;
+  color: var(--muted);
+  opacity: 0.9;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+button,
+select,
+input,
+#offline,
+.file-btn {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+button,
+select,
+#offline,
+.file-btn {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--chip-bg);
+  cursor: pointer;
+  transition: background-color 0.16s ease, opacity 0.16s ease, transform 0.12s ease;
+}
+
+button:active:not(:disabled),
+#offline:active,
+.file-btn:active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.icon-btn {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0;
+}
+
+.icon-btn:hover {
+  background: var(--chip-bg);
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+}
+
+.mode-tab {
+  min-height: 44px;
+  padding: 6px 6px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: clamp(0.8rem, 2.8vw, 0.92rem);
+  font-weight: 560;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.mode-tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 4px #0001;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vh, 20px);
+  min-width: 0;
+  padding-block: 4px;
+}
+
+.mode-subtitle {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+  text-align: center;
+  min-height: 1.4em;
+}
+
+.pacer-area {
+  --scale: 0.78;
+  --glow-scale: 0.72;
+  position: relative;
+  width: min(74vw, 290px, 40vh);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 50%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ring-glow,
+.ring-mid {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: transform 0.08s linear, opacity 0.28s ease;
+}
+
+.ring-glow {
+  inset: 2%;
+  background: var(--accent-soft);
+  opacity: 0.42;
+  transform: scale(var(--glow-scale));
+}
+
+.ring-mid {
+  inset: 12%;
+  background: var(--accent-soft);
+  opacity: 0.72;
+  transform: scale(var(--scale));
+}
+
+.ring-progress-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--ring-track);
+  stroke-width: 4;
+}
+
+.ring-arc {
+  fill: none;
+  stroke: var(--ring-phase);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 666.02;
+  stroke-dashoffset: 666.02;
+  transition: stroke 0.25s ease;
+}
+
+.ring-core {
+  position: relative;
+  z-index: 1;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 6px 24px #0000000c;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 12px;
+  text-align: center;
+}
+
+.phase-label {
+  font-size: clamp(0.86rem, 3.2vw, 1.02rem);
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.phase-value {
+  font-size: clamp(2.1rem, 9.5vw, 3.25rem);
+  font-weight: 560;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.phase-hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.pacer-area[data-phase="hold"] { --ring-phase: #4a6f6b; }
+.pacer-area[data-phase="exhale"] { --ring-phase: #6c8779; }
+.pacer-area[data-phase="holdOut"] { --ring-phase: #7a8a81; }
+.pacer-area[data-phase="complete"] { --ring-phase: var(--accent); }
+.pacer-area[data-phase="retention"] { --ring-phase: #58727d; }
+.pacer-area[data-phase="recovery"] { --ring-phase: var(--accent); }
+
+:root[data-theme="dark"] .pacer-area[data-phase="hold"] { --ring-phase: #7aa6a1; }
+:root[data-theme="dark"] .pacer-area[data-phase="exhale"] { --ring-phase: #8ca89a; }
+
+.session-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  min-height: 1.5em;
+}
+
+.session-progress {
+  color: var(--ink);
+  font-weight: 560;
+}
+
+.safety-note {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--chip-bg);
+  color: var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  text-align: center;
+  max-width: 26rem;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.side-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--ink);
+}
+
+.side-btn[aria-pressed="false"] {
+  color: var(--muted);
+}
+
+.primary-btn {
+  min-height: 54px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 1.04rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 12px 22px;
+}
+
+.status-line {
+  margin: 0;
+  min-height: 1.35em;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Dialog / Settings & Help */
+dialog {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  width: min(94vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  padding: 18px 20px 22px;
+  box-shadow: 0 20px 56px #00000033;
+}
+
+dialog::backdrop {
+  background: #141c1866;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.dialog-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.field-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 550;
+}
+
+#language {
+  min-width: max(7.4rem, 118px);
+  max-width: 100%;
+  padding: 8px 10px;
+  font-size: 0.94rem;
+  white-space: nowrap;
+}
+
+.secondary-btn {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 550;
+  background: var(--chip-bg);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+.share-btn {
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.panel-group {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-group h3 {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+}
+
+.pref-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 0.93rem;
+}
+
+.pref-row select,
+.pref-row input[type="number"] {
+  min-height: 42px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  min-width: 7.4rem;
+  max-width: 58%;
+}
+
+.pref-row input[type="number"] {
+  width: 5.5rem;
+  min-width: 5.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pref-row input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.sub-details {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 12px;
+  background: var(--bg);
+}
+
+.sub-details summary {
+  min-height: 44px;
+  display: list-item;
+  padding-block: 11px;
+  font-size: 0.92rem;
+  font-weight: 560;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.sub-details[open] {
+  padding-bottom: 12px;
+}
+
+.custom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.custom-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.custom-grid input {
+  min-height: 42px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.inline-actions,
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.stat-cell {
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 8px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-cell strong {
+  font-size: 1.18rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.stat-cell span {
+  font-size: 0.75rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.recent-log {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+  display: grid;
+  gap: 4px;
+}
+
+.recent-log li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.recent-log li strong {
+  color: var(--ink);
+  font-weight: 560;
+}
+
+.danger-link-btn {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  font-size: 0.88rem;
+}
+
+.hint-text {
+  margin: 10px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.guide-copy p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.guide-copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* Update / offline / versions block (aligned with webapp-kit template) */
+#update[hidden] { display: none; }
+#update {
+  max-width: 100%;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--chip-bg);
+  overflow-wrap: anywhere;
+}
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) {
+  display: block;
+  margin-block: 6px;
+  font-size: 0.9rem;
+}
+
+#offline {
+  display: block;
+  margin-top: 10px;
+  padding: 10px 14px;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+#versions {
+  margin-block: 12px;
+  border-block: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+#versions summary {
+  display: list-item;
+  margin: 0;
+  padding-block: 12px;
+  min-height: 46px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.9rem; line-height: 1.5; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+#pastVersions a,
+#allVersions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  color: inherit;
+  background: var(--chip-bg);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 12px;
+  min-width: 48px;
+  min-height: 44px;
+  text-align: center;
+}
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
+#versions [hidden] { display: none; }
+
+dialog footer {
+  margin-top: 14px;
+  padding-top: 4px;
+  font-size: 0.9rem;
+}
+
+dialog footer p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.footer-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+}
+
+/* Top-Layer Toast (R098) — anchored safely at top to never overlap controls */
+#toast {
+  position: fixed;
+  inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.92rem;
+  max-width: min(92vw, 26rem);
+  text-align: center;
+  box-shadow: 0 6px 22px #00000038;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+#toast:popover-open,
+#toast.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.toast-undo {
+  min-width: auto;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media (max-width: 390px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mode-tab {
+    font-size: 0.78rem;
+    padding-inline: 4px;
+  }
+}
+
+@media (min-width: 720px) {
+  .app-shell {
+    width: min(100%, 38rem);
+    gap: 20px;
+  }
+  .pacer-area {
+    width: min(56vw, 336px, 46vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <div id="errorBanner" class="error-banner" role="alert" hidden>
+    <span id="errorText" data-text="errorFallback">Something unexpected happened.</span>
+    <button id="errorReset" type="button" data-text="resetSettings">Reset settings</button>
+  </div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-row">
+        <strong id="appTitle" data-text="appName">Breath Pacer</strong>
+        <span class="meta-line" dir="ltr">
+          <small id="version">v001</small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <button id="help" class="icon-btn" type="button" aria-label="Help" aria-haspopup="dialog" title="Help (?)">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2.1-2.4 3.6"></path>
+            <circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mode-tabs" role="tablist" aria-label="Breathing patterns" id="modeTabs">
+      <button id="mode478" class="mode-tab" type="button" role="tab" data-mode="478" aria-selected="true" data-text="mode478Short">4-7-8</button>
+      <button id="modeBox" class="mode-tab" type="button" role="tab" data-mode="box" aria-selected="false" data-text="modeBoxShort">Box</button>
+      <button id="modeCoherent" class="mode-tab" type="button" role="tab" data-mode="coherent" aria-selected="false" data-text="modeCoherentShort">Coherent</button>
+      <button id="modeWimhof" class="mode-tab" type="button" role="tab" data-mode="wimhof" aria-selected="false" data-text="modeWimhofShort">Wim Hof</button>
+    </nav>
+
+    <section class="stage" aria-live="off">
+      <p id="modeSubtitle" class="mode-subtitle" data-text="mode478Desc">Wind down &amp; sleep · 4-7-8 s</p>
+
+      <div id="pacerArea" class="pacer-area" role="button" tabindex="0" aria-label="Start breathing session">
+        <div class="ring-glow" id="ringGlow" aria-hidden="true"></div>
+        <div class="ring-mid" id="ringMid" aria-hidden="true"></div>
+        <svg class="ring-progress-svg" viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="ring-track" cx="120" cy="120" r="106"></circle>
+          <circle class="ring-arc" id="ringArc" cx="120" cy="120" r="106"></circle>
+        </svg>
+        <div class="ring-core" id="ringCore">
+          <span id="phaseLabel" class="phase-label" data-text="phaseReady">Ready</span>
+          <output id="phaseValue" class="phase-value" dir="ltr">4</output>
+          <span id="phaseHint" class="phase-hint" dir="ltr">4 · 7 · 8 · 0</span>
+        </div>
+      </div>
+
+      <div class="session-strip" id="sessionStrip">
+        <span id="sessionProgress" class="session-progress" dir="ltr">Round 0 / 4</span>
+        <span id="sessionMeta" class="session-meta">~1 min 16 sec</span>
+      </div>
+
+      <p id="safetyNote" class="safety-note" hidden data-text="wimhofSafetyInline">Practice seated or lying down. Never in water or while driving.</p>
+    </section>
+
+    <footer class="controls" aria-label="Session controls">
+      <button id="soundToggle" class="side-btn" type="button" aria-pressed="true" aria-label="Sound">
+        <svg id="iconSoundOn" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5 6 9H3v6h3l5 4V5z"></path>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+          <path d="M18.8 5.8a9 9 0 0 1 0 12.4"></path>
+        </svg>
+        <svg id="iconSoundOff" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden>
+          <path d="M11 5 6 9H3v6h3l5 4V5z"></path>
+          <path d="m16 9 5 6"></path>
+          <path d="m21 9-5 6"></path>
+        </svg>
+      </button>
+
+      <button id="primaryAction" class="primary-btn" type="button" data-text="start">Start</button>
+
+      <button id="resetBtn" class="side-btn" type="button" aria-label="Reset" disabled>
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+      </button>
+    </footer>
+    <p id="statusLine" class="status-line" role="status" aria-live="polite"></p>
+  </main>
+
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-header">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" class="icon-btn" aria-label="Close">×</button>
+    </form>
+
+    <div class="dialog-top-bar">
+      <label class="field-inline" for="language">
+        <span data-text="language">Language</span>
+        <select id="language" aria-label="Language"></select>
+      </label>
+      <button id="shareBtn" class="secondary-btn share-btn" type="button" data-text="shareSettings">Share preset link</button>
+    </div>
+
+    <section class="panel-group" aria-labelledby="prefsHeading">
+      <h3 id="prefsHeading" data-text="prefsTitle">Session preferences</h3>
+
+      <div class="pref-grid">
+        <label class="pref-row" for="roundsInput">
+          <span data-text="roundsLabel">Rounds</span>
+          <input id="roundsInput" type="number" min="1" max="20" step="1" value="4" inputmode="numeric">
+        </label>
+
+        <label class="pref-row" for="soundStyle">
+          <span data-text="soundStyleLabel">Audio cue</span>
+          <select id="soundStyle">
+            <option value="bowl" data-text="soundBowl">Warm bowl</option>
+            <option value="tone" data-text="soundTone">Soft chime</option>
+            <option value="off" data-text="soundOff">Silent</option>
+          </select>
+        </label>
+
+        <label class="pref-row" for="hapticsToggle">
+          <span data-text="hapticsLabel">Haptic rhythm</span>
+          <input id="hapticsToggle" type="checkbox" checked>
+        </label>
+
+        <label class="pref-row" for="wakeLockToggle">
+          <span data-text="wakeLockLabel">Keep screen awake</span>
+          <input id="wakeLockToggle" type="checkbox" checked>
+        </label>
+
+        <label class="pref-row" for="themeSelect">
+          <span data-text="themeLabel">Appearance</span>
+          <select id="themeSelect">
+            <option value="light" data-text="themeLight">Warm light</option>
+            <option value="dark" data-text="themeDark">Night dark</option>
+            <option value="system" data-text="themeSystem">Follow system</option>
+          </select>
+        </label>
+
+        <label class="pref-row" for="startupMode">
+          <span data-text="startupLabel">On launch</span>
+          <select id="startupMode">
+            <option value="last" data-text="startupLast">Resume last preset</option>
+            <option value="default" data-text="startupDefault">Always start on 4-7-8</option>
+          </select>
+        </label>
+      </div>
+
+      <details id="customPatternBox" class="sub-details">
+        <summary data-text="customPatternTitle">Custom pace (seconds)</summary>
+        <div class="custom-grid">
+          <label for="inhaleInput"><span data-text="phaseInhale">Inhale</span><input id="inhaleInput" type="number" min="1" max="20" step="0.5" value="4" inputmode="decimal"></label>
+          <label for="holdInInput"><span data-text="phaseHold">Hold</span><input id="holdInInput" type="number" min="0" max="20" step="0.5" value="7" inputmode="decimal"></label>
+          <label for="exhaleInput"><span data-text="phaseExhale">Exhale</span><input id="exhaleInput" type="number" min="1" max="20" step="0.5" value="8" inputmode="decimal"></label>
+          <label for="holdOutInput"><span data-text="phaseHoldOut">Rest</span><input id="holdOutInput" type="number" min="0" max="20" step="0.5" value="0" inputmode="decimal"></label>
+        </div>
+        <div class="inline-actions">
+          <button id="applyCustomBtn" class="secondary-btn" type="button" data-text="applyCustom">Apply custom pace</button>
+          <button id="resetPresetBtn" class="secondary-btn" type="button" data-text="restorePreset">Restore default</button>
+        </div>
+      </details>
+      <p class="hint-text" data-text="hapticsAndAudioHint"><strong>iOS &amp; screen note:</strong> Vibration works on supported Android browsers. If silent mode is on or you switch apps, audio pauses cleanly and your session stays where you left off.</p>
+    </section>
+
+    <section class="panel-group" aria-labelledby="historyHeading">
+      <h3 id="historyHeading" data-text="statsTitle">Practice log</h3>
+      <div class="stats-grid">
+        <div class="stat-cell"><strong id="statToday" dir="ltr">0</strong><span data-text="statToday">Today</span></div>
+        <div class="stat-cell"><strong id="statTotal" dir="ltr">0</strong><span data-text="statSessions">Sessions</span></div>
+        <div class="stat-cell"><strong id="statMinutes" dir="ltr">0</strong><span data-text="statMinutes">Minutes</span></div>
+        <div class="stat-cell"><strong id="statStreak" dir="ltr">0</strong><span data-text="statStreak">Day streak</span></div>
+      </div>
+      <ul id="recentLog" class="recent-log"></ul>
+      <div class="backup-actions">
+        <button id="exportJsonBtn" class="secondary-btn" type="button" data-text="exportBackup">Export JSON backup</button>
+        <label class="secondary-btn file-btn" for="importJsonInput" data-text="importBackup">Import JSON backup</label>
+        <input id="importJsonInput" type="file" accept="application/json,.json" hidden>
+        <button id="clearLogBtn" class="danger-link-btn" type="button" data-text="clearLog">Clear log</button>
+      </div>
+      <p class="hint-text" data-text="privacyHint">All logs and settings stay strictly <strong>on this device</strong>. No account, no cloud upload, no ads.</p>
+    </section>
+
+    <section class="panel-group guide-copy" aria-labelledby="guidePatternsHeading">
+      <h3 id="guidePatternsHeading" data-text="guidePatternsTitle">Breathing methods</h3>
+      <p data-text="guide478"></p>
+      <p data-text="guideBox"></p>
+      <p data-text="guideCoherent"></p>
+      <p data-text="guideWimhof"></p>
+      <p data-text="guideShortcuts"></p>
+    </section>
+
+    <p data-text="fixedVersion"></p>
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=breath-pacer&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">View more apps by TaiOne ↗</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" class="toast-undo" type="button" hidden data-text="undo">Undo</button>
+  </div>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+const messages = {
+  "en": {
+    "name": "English",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help",
+    "close": "Close",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish",
+    "clear": "Clear",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online.",
+    "appName": "Breath Pacer",
+    "patternsAria": "Breathing patterns",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "Box",
+    "modeCoherentShort": "Coherent",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "Wind down & sleep · 4-7-8 s",
+    "modeBoxDesc": "Steady focus · 4-4-4-4 s",
+    "modeCoherentDesc": "Balanced calm · 5.5-5.5 s",
+    "modeWimhofDesc": "Energizing rounds · 30 breaths + hold",
+    "phaseReady": "Ready",
+    "phaseInhale": "Inhale",
+    "phaseHold": "Hold",
+    "phaseExhale": "Exhale",
+    "phaseHoldOut": "Rest",
+    "phasePowerIn": "Deep inhale",
+    "phasePowerOut": "Let go",
+    "phaseRetention": "Hold out",
+    "phaseRecovery": "Recovery hold",
+    "phaseComplete": "Done",
+    "retentionShort": "Hold",
+    "wimhofSafetyInline": "Practice seated or lying down. Never in water or while driving.",
+    "wimhofHintBreathing": "Full breath in, relaxed out",
+    "wimhofHintRetention": "Tap ring or button when ready",
+    "wimhofHintRecovery": "Deep breath in and hold gently",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "restartSession": "Start again",
+    "finishHold": "End hold",
+    "resetLabel": "Reset session",
+    "resetDoneToast": "Session reset",
+    "soundOnLabel": "Sound on (tap to mute)",
+    "soundOffLabel": "Sound muted (tap to unmute)",
+    "toastMuted": "Muted",
+    "toastSoundOn": "Sound on",
+    "pausedHint": "Paused — tap Resume whenever ready.",
+    "pausedBgHint": "Paused while away — tap Resume to continue.",
+    "roundStatus": "Round {cur} / {total}",
+    "roundDoneHint": "{total} rounds complete",
+    "savedLocally": "Saved on device",
+    "completeMessage": "Nice and steady. Take a quiet moment before standing up.",
+    "durSec": "{s}s",
+    "durMin": "{m} min",
+    "durMinSec": "{m}m {s}s",
+    "shareSettings": "Share preset link",
+    "shareSummary": "{app} · {mode} ({pattern}, {rounds} rounds)",
+    "shareCopied": "Preset link copied",
+    "prefsTitle": "Session preferences",
+    "roundsLabel": "Rounds",
+    "soundStyleLabel": "Audio cue",
+    "soundBowl": "Warm bowl",
+    "soundTone": "Soft chime",
+    "soundOff": "Silent",
+    "hapticsLabel": "Haptic rhythm",
+    "wakeLockLabel": "Keep screen awake",
+    "themeLabel": "Appearance",
+    "themeLight": "Warm light",
+    "themeDark": "Night dark",
+    "themeSystem": "Follow system",
+    "startupLabel": "On launch",
+    "startupLast": "Resume last preset",
+    "startupDefault": "Always start on 4-7-8",
+    "customPatternTitle": "Custom pace (seconds)",
+    "applyCustom": "Apply pace",
+    "restorePreset": "Restore default",
+    "customApplied": "Custom pace saved",
+    "presetRestored": "Default pace restored",
+    "hapticsAndAudioHint": "**Device note:** Haptics work on supported Android browsers. If silent mode is on or you switch apps, audio pauses cleanly and your session stays where you left off.",
+    "statsTitle": "Practice log",
+    "statToday": "Today",
+    "statSessions": "Sessions",
+    "statMinutes": "Minutes",
+    "statStreak": "Day streak",
+    "noLogsYet": "No completed sessions yet.",
+    "exportBackup": "Export JSON backup",
+    "importBackup": "Import JSON backup",
+    "clearLog": "Clear log",
+    "logCleared": "Practice log cleared",
+    "backupExported": "Backup downloaded",
+    "backupImported": "Backup restored",
+    "backupInvalid": "Invalid backup JSON file.",
+    "privacyHint": "All logs and settings stay strictly **on this device**. No account, no cloud upload, no ads.",
+    "guidePatternsTitle": "Breathing methods",
+    "guide478": "**4-7-8 Breathing:** Inhale 4s, hold 7s, exhale 8s. Ideal before sleep or to settle tension quickly.",
+    "guideBox": "**Box Breathing:** Equal 4-4-4-4s phases. Widely used to regain calm focus under pressure.",
+    "guideCoherent": "**Coherent Breathing:** Slow 5.5s inhale and 5.5s exhale (~5.5 breaths per minute) for steady balance.",
+    "guideWimhof": "**Wim Hof Style:** Take 30 deep, relaxed breaths, hold comfortably after exhaling (tap to finish), then take one deep recovery breath and hold 15s. **Safety:** Practice seated or lying down. Never in water or while driving. Stop if you feel unwell.",
+    "guideShortcuts": "**Shortcuts:** Space to start or pause, R to reset, M to mute, 1–4 to switch patterns, ? for Help, Ctrl+S / ⌘S to save offline HTML.",
+    "moreApps": "View more apps by TaiOne ↗",
+    "moreAppsAria": "View more apps by TaiOne (opens in a new tab)",
+    "errorFallback": "Something unexpected happened.",
+    "resetSettings": "Reset settings",
+    "undo": "Undo"
+  },
+  "zh-TW": {
+    "name": "繁體中文",
+    "pastTitle": "歷史版本",
+    "pastCurrent": "目前版本",
+    "pastHint": "開啟舊版會另開分頁，版本固定、設定分開保存，不影響目前版本。也可下載單檔 HTML。",
+    "openPast": "開啟",
+    "savePast": "下載",
+    "pastAll": "顯示全部版本",
+    "pastLoading": "載入中…",
+    "pastEmpty": "目前沒有可用的舊版。",
+    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。",
+    "language": "語言",
+    "auto": "自動偵測",
+    "help": "使用說明",
+    "close": "關閉",
+    "installApple": "在 Safari 點「分享」→「加入主畫面」→「加入」。",
+    "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
+    "download": "下載離線版 HTML",
+    "browserUpdates": "連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。",
+    "updates": "主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。",
+    "downloadHelp": "另存目前版本為離線 HTML。下載不會更新主畫面版。要用新版，請更新後再下載。",
+    "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
+    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    "feedback": "回報問題／建議／敲碗",
+    "clear": "清除",
+    "checkUpdate": "檢查更新並安裝",
+    "checking": "檢查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下載，下次開啟時生效。",
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "appName": "呼吸引導",
+    "patternsAria": "呼吸模式",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "箱式",
+    "modeCoherentShort": "共振",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "助眠放鬆 · 吸 4 / 屏 7 / 吐 8 秒",
+    "modeBoxDesc": "專注穩心 · 4-4-4-4 秒",
+    "modeCoherentDesc": "平衡舒緩 · 吸 5.5 / 吐 5.5 秒",
+    "modeWimhofDesc": "提神回合 · 30 次深呼吸＋自由屏息",
+    "phaseReady": "準備",
+    "phaseInhale": "吸氣",
+    "phaseHold": "屏息",
+    "phaseExhale": "吐氣",
+    "phaseHoldOut": "停頓",
+    "phasePowerIn": "深吸氣",
+    "phasePowerOut": "自然吐",
+    "phaseRetention": "吐氣屏息",
+    "phaseRecovery": "恢復深吸",
+    "phaseComplete": "完成",
+    "retentionShort": "屏息",
+    "wimhofSafetyInline": "請坐穩或躺下練習，切勿於水中或駕駛時進行。",
+    "wimhofHintBreathing": "深吸飽滿，放鬆吐氣",
+    "wimhofHintRetention": "想呼吸時輕點圓環或按鈕",
+    "wimhofHintRecovery": "深吸一口氣，溫和停留 15 秒",
+    "start": "開始",
+    "pause": "暫停",
+    "resume": "繼續",
+    "restartSession": "再練一次",
+    "finishHold": "結束屏息",
+    "resetLabel": "重設練習",
+    "resetDoneToast": "已重設本次練習",
+    "soundOnLabel": "音效開啟（點一下靜音）",
+    "soundOffLabel": "目前靜音（點一下開啟音效）",
+    "toastMuted": "已靜音",
+    "toastSoundOn": "音效已開啟",
+    "pausedHint": "已暫停，準備好時按「繼續」。",
+    "pausedBgHint": "切換分頁時已自動暫停，按「繼續」接著練。",
+    "roundStatus": "第 {cur} / {total} 輪",
+    "roundDoneHint": "已完成 {total} 輪",
+    "savedLocally": "已存於本機",
+    "completeMessage": "節奏很穩。先靜靜感受幾秒，再慢慢起身。",
+    "durSec": "{s} 秒",
+    "durMin": "{m} 分鐘",
+    "durMinSec": "{m} 分 {s} 秒",
+    "shareSettings": "分享此呼吸設定",
+    "shareSummary": "{app} · {mode}（{pattern}，共 {rounds} 輪）",
+    "shareCopied": "已複製設定與連結",
+    "prefsTitle": "練習偏好設定",
+    "roundsLabel": "目標輪數",
+    "soundStyleLabel": "提示音色",
+    "soundBowl": "溫潤缽音",
+    "soundTone": "柔和柔音",
+    "soundOff": "無聲",
+    "hapticsLabel": "震動節奏",
+    "wakeLockLabel": "練習時保持螢幕開啟",
+    "themeLabel": "外觀主題",
+    "themeLight": "溫潤淺色",
+    "themeDark": "舒眠深色",
+    "themeSystem": "跟隨系統",
+    "startupLabel": "啟動偏好",
+    "startupLast": "沿用上次設定",
+    "startupDefault": "每次從 4-7-8 開始",
+    "customPatternTitle": "自訂秒數節奏",
+    "applyCustom": "套用自訂節奏",
+    "restorePreset": "恢復預設",
+    "customApplied": "已套用自訂節奏",
+    "presetRestored": "已恢復預設節奏",
+    "hapticsAndAudioHint": "**裝置提醒：**震動回饋僅在支援震動 API 的 Android 瀏覽器有效。開啟靜音撥片、鎖屏或切背景時，聲音與計時會自動暫停，保留目前進度。",
+    "statsTitle": "本機練習紀錄",
+    "statToday": "今日",
+    "statSessions": "累積次數",
+    "statMinutes": "累積分鐘",
+    "statStreak": "連續天數",
+    "noLogsYet": "尚無已完成的練習紀錄。",
+    "exportBackup": "匯出 JSON 備份",
+    "importBackup": "匯入 JSON 備份",
+    "clearLog": "清除紀錄",
+    "logCleared": "已清除練習紀錄",
+    "backupExported": "已下載 JSON 備份檔",
+    "backupImported": "已還原備份資料",
+    "backupInvalid": "無法讀取，請確認為有效的備份 JSON 檔。",
+    "privacyHint": "所有紀錄與偏好皆只留在**這台裝置**。免登入、零廣告、不私自上傳。",
+    "guidePatternsTitle": "四種呼吸法說明",
+    "guide478": "**4-7-8 呼吸：**吸氣 4 秒、屏息 7 秒、吐氣 8 秒。適合睡前放鬆或快速平復緊繃情緒。",
+    "guideBox": "**箱式呼吸（Box）：**吸、停、吐、停各 4 秒。節奏對稱，常用於高壓情境找回穩定專注。",
+    "guideCoherent": "**共振呼吸：**吸氣 5.5 秒、吐氣 5.5 秒（約每分鐘 5.5 次），溫和平衡身心節奏。",
+    "guideWimhof": "**Wim Hof 風格：**連續 30 次深吸放鬆吐，接著自然吐氣後屏息（想吸氣時點圓環結束），最後深吸停留 15 秒恢復。**安全提醒：**請坐穩或躺下練習，切勿於水中或駕駛時進行；若感到不適請立即恢復自然呼吸。",
+    "guideShortcuts": "**鍵盤快捷鍵：**空白鍵開始或暫停、R 重設、M 靜音、1–4 切換呼吸法、? 開啟說明、Ctrl+S / ⌘S 下載離線 HTML。",
+    "moreApps": "查看 TaiOne 的其他應用程式 ↗",
+    "moreAppsAria": "查看 TaiOne 的其他應用程式（另開分頁）",
+    "errorFallback": "發生未預期的錯誤。",
+    "resetSettings": "重設設定",
+    "undo": "復原"
+  },
+  "zh-CN": {
+    "name": "简体中文",
+    "pastTitle": "历史版本",
+    "pastCurrent": "当前版本",
+    "pastHint": "旧版会在新标签页中打开，版本固定，设置单独保存，不影响当前版本。也可下载单个 HTML 文件。",
+    "openPast": "打开",
+    "savePast": "下载",
+    "pastAll": "显示全部版本",
+    "pastLoading": "正在加载…",
+    "pastEmpty": "暂无可用的旧版。",
+    "pastUnavailable": "加载失败。请联网后重新展开历史版本。",
+    "language": "语言",
+    "auto": "自动检测",
+    "help": "使用说明",
+    "close": "关闭",
+    "installApple": "在 Safari 中点“分享”→“添加到主屏幕”→“添加”。",
+    "installAndroid": "在 Chrome 中点按“⋮”，选择“安装”或“添加到主屏幕”，再按提示操作。",
+    "download": "下载离线版 HTML",
+    "browserUpdates": "浏览器每次打开时自动检查并更新。",
+    "updates": "主屏幕版仅在你点击“检查更新并安装”时更新，下次打开时生效。",
+    "downloadHelp": "将当前版本另存为离线 HTML。下载不会更新已安装的应用。更新后请重新下载。",
+    "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
+    "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
+    "feedback": "反馈问题／建议／许愿",
+    "clear": "清除",
+    "checkUpdate": "检查更新并安装",
+    "checking": "检查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下载，下次打开时生效。",
+    "updateFailed": "更新失败，请检查网络后重试。",
+    "appName": "呼吸引导",
+    "patternsAria": "呼吸模式",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "箱式",
+    "modeCoherentShort": "共振",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "助眠放松 · 吸 4 / 屏 7 / 呼 8 秒",
+    "modeBoxDesc": "专注稳心 · 4-4-4-4 秒",
+    "modeCoherentDesc": "平衡舒缓 · 吸 5.5 / 呼 5.5 秒",
+    "modeWimhofDesc": "提神回合 · 30 次深呼吸＋自由屏息",
+    "phaseReady": "准备",
+    "phaseInhale": "吸气",
+    "phaseHold": "屏息",
+    "phaseExhale": "呼气",
+    "phaseHoldOut": "停顿",
+    "phasePowerIn": "深吸气",
+    "phasePowerOut": "自然呼",
+    "phaseRetention": "呼气屏息",
+    "phaseRecovery": "恢复深吸",
+    "phaseComplete": "完成",
+    "retentionShort": "屏息",
+    "wimhofSafetyInline": "请坐稳或躺下练习，切勿在水中或驾驶时进行。",
+    "wimhofHintBreathing": "深吸饱满，放松呼气",
+    "wimhofHintRetention": "想呼吸时轻点圆环或按钮",
+    "wimhofHintRecovery": "深吸一口气，停留 15 秒",
+    "start": "开始",
+    "pause": "暂停",
+    "resume": "继续",
+    "restartSession": "再练一次",
+    "finishHold": "结束屏息",
+    "resetLabel": "重置练习",
+    "resetDoneToast": "已重置本次练习",
+    "soundOnLabel": "音效开启（点击静音）",
+    "soundOffLabel": "当前静音（点击开启）",
+    "toastMuted": "已静音",
+    "toastSoundOn": "音效已开启",
+    "pausedHint": "已暂停，准备好时按“继续”。",
+    "pausedBgHint": "切换标签时已自动暂停，按“继续”接着练。",
+    "roundStatus": "第 {cur} / {total} 轮",
+    "roundDoneHint": "已完成 {total} 轮",
+    "savedLocally": "已存于本机",
+    "completeMessage": "节奏很稳。先安静感受几秒，再慢慢起身。",
+    "durSec": "{s} 秒",
+    "durMin": "{m} 分钟",
+    "durMinSec": "{m} 分 {s} 秒",
+    "shareSettings": "分享此呼吸设置",
+    "shareSummary": "{app} · {mode}（{pattern}，共 {rounds} 轮）",
+    "shareCopied": "已复制设置与链接",
+    "prefsTitle": "练习偏好设置",
+    "roundsLabel": "目标轮数",
+    "soundStyleLabel": "提示音色",
+    "soundBowl": "温润钵音",
+    "soundTone": "柔和柔音",
+    "soundOff": "无声",
+    "hapticsLabel": "震动节奏",
+    "wakeLockLabel": "练习时保持屏幕常亮",
+    "themeLabel": "外观主题",
+    "themeLight": "温润浅色",
+    "themeDark": "舒眠深色",
+    "themeSystem": "跟随系统",
+    "startupLabel": "启动偏好",
+    "startupLast": "沿用上次设置",
+    "startupDefault": "每次从 4-7-8 开始",
+    "customPatternTitle": "自定义秒数节奏",
+    "applyCustom": "应用自定义节奏",
+    "restorePreset": "恢复默认",
+    "customApplied": "已应用自定义节奏",
+    "presetRestored": "已恢复默认节奏",
+    "hapticsAndAudioHint": "**设备提醒：**震动反馈仅在支持震动的 Android 浏览器有效。静音或切到后台时，声音和计时会自动暂停。",
+    "statsTitle": "本机练习记录",
+    "statToday": "今日",
+    "statSessions": "累计次数",
+    "statMinutes": "累计分钟",
+    "statStreak": "连续天数",
+    "noLogsYet": "暂无已完成的练习记录。",
+    "exportBackup": "导出 JSON 备份",
+    "importBackup": "导入 JSON 备份",
+    "clearLog": "清除记录",
+    "logCleared": "已清除练习记录",
+    "backupExported": "已下载 JSON 备份文件",
+    "backupImported": "已还原备份数据",
+    "backupInvalid": "无法读取，请确认是有效的备份 JSON 文件。",
+    "privacyHint": "所有记录与偏好均仅保存在**本设备**。免登录、无广告、不上传。",
+    "guidePatternsTitle": "四种呼吸法说明",
+    "guide478": "**4-7-8 呼吸：**吸气 4 秒、屏息 7 秒、呼气 8 秒。适合睡前放松。",
+    "guideBox": "**箱式呼吸：**吸、停、呼、停各 4 秒。帮助找回专注与平稳。",
+    "guideCoherent": "**共振呼吸：**吸气 5.5 秒、呼气 5.5 秒，温和平衡身心节奏。",
+    "guideWimhof": "**Wim Hof 风格：**连续 30 次深吸放松呼，呼气后屏息，最后深吸停留 15 秒。**安全提醒：**请坐稳或躺下练习，切勿在水中或驾驶时进行。",
+    "guideShortcuts": "**快捷键：**空格开始/暂停、R 重置、M 静音、1–4 切换模式、? 打开说明、Ctrl+S / ⌘S 保存离线 HTML。",
+    "moreApps": "查看 TaiOne 的其他应用 ↗",
+    "moreAppsAria": "查看 TaiOne 的其他应用（在新标签页打开）",
+    "errorFallback": "发生了意外错误。",
+    "resetSettings": "重置设置",
+    "undo": "撤销"
+  },
+  "ja": {
+    "name": "日本語",
+    "pastTitle": "バージョン履歴",
+    "pastCurrent": "現在のバージョン",
+    "pastHint": "旧版は別のタブで開きます。自動更新はなく、設定は別に保存されます。現在の版には影響しません。HTML ファイルもダウンロードできます。",
+    "openPast": "開く",
+    "savePast": "ダウンロード",
+    "pastAll": "すべてのバージョンを表示",
+    "pastLoading": "読み込み中…",
+    "pastEmpty": "利用できる旧版はありません。",
+    "pastUnavailable": "接続を確認して履歴を開き直してください。",
+    "language": "言語",
+    "auto": "自動",
+    "help": "使い方",
+    "close": "閉じる",
+    "installApple": "Safari で「共有」→「ホーム画面に追加」→「追加」。",
+    "installAndroid": "Chrome で「⋮」をタップし、「インストール」または「ホーム画面に追加」を選んで画面の指示に従います。",
+    "download": "オフライン版 HTML を保存",
+    "browserUpdates": "ブラウザでは開くたびに更新を確認します。",
+    "updates": "インストール版は「更新を確認してインストール」を押したときだけ更新され、次回起動時に反映されます。",
+    "downloadHelp": "現在の版をオフライン用 HTML として保存します。インストール版は更新されません。更新後に再度ダウンロードしてください。",
+    "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
+    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
+    "feedback": "不具合報告・ご提案・リクエスト",
+    "clear": "クリア",
+    "checkUpdate": "更新を確認してインストール",
+    "checking": "確認中…",
+    "latest": "最新のバージョンです。",
+    "updated": "次回起動時に新しいバージョンが適用されます。",
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
+    "appName": "呼吸ガイド",
+    "patternsAria": "呼吸パターン",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "ボックス",
+    "modeCoherentShort": "コヒーレント",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "就寝前・リラックス · 4-7-8 秒",
+    "modeBoxDesc": "集中・安定 · 4-4-4-4 秒",
+    "modeCoherentDesc": "穏やかな均衡 · 5.5-5.5 秒",
+    "modeWimhofDesc": "活力を高める · 30 回深呼吸＋息止め",
+    "phaseReady": "準備",
+    "phaseInhale": "吸う",
+    "phaseHold": "止める",
+    "phaseExhale": "吐く",
+    "phaseHoldOut": "休む",
+    "phasePowerIn": "深く吸う",
+    "phasePowerOut": "楽に吐く",
+    "phaseRetention": "息を止める",
+    "phaseRecovery": "回復ホールド",
+    "phaseComplete": "完了",
+    "retentionShort": "息止め",
+    "wimhofSafetyInline": "座るか横になって行ってください。水中や運転中は絶対に避けてください。",
+    "wimhofHintBreathing": "深く吸い、力を抜いて吐く",
+    "wimhofHintRetention": "吸いたくなったら円をタップ",
+    "wimhofHintRecovery": "深く吸って 15 秒キープ",
+    "start": "開始",
+    "pause": "一時停止",
+    "resume": "再開",
+    "restartSession": "もう一度",
+    "finishHold": "息止め終了",
+    "resetLabel": "リセット",
+    "resetDoneToast": "セッションをリセットしました",
+    "soundOnLabel": "音オン（タップで消音）",
+    "soundOffLabel": "消音中（タップでオン）",
+    "toastMuted": "消音しました",
+    "toastSoundOn": "音をオンにしました",
+    "pausedHint": "一時停止中です。準備ができたら再開してください。",
+    "pausedBgHint": "画面を離れたため一時停止しました。",
+    "roundStatus": "{cur} / {total} ラウンド",
+    "roundDoneHint": "{total} ラウンド完了",
+    "savedLocally": "端末に保存",
+    "completeMessage": "おつかれさまでした。立ち上がる前に少し一息つきましょう。",
+    "durSec": "{s} 秒",
+    "durMin": "{m} 分",
+    "durMinSec": "{m} 分 {s} 秒",
+    "shareSettings": "設定リンクを共有",
+    "shareSummary": "{app} · {mode}（{pattern}、{rounds} ラウンド）",
+    "shareCopied": "リンクをコピーしました",
+    "prefsTitle": "セッション設定",
+    "roundsLabel": "ラウンド数",
+    "soundStyleLabel": "サウンド",
+    "soundBowl": "シンギングボウル",
+    "soundTone": "やわらかい音",
+    "soundOff": "なし",
+    "hapticsLabel": "バイブレーション",
+    "wakeLockLabel": "画面を点灯したままにする",
+    "themeLabel": "外観",
+    "themeLight": "ライト",
+    "themeDark": "ナイトダーク",
+    "themeSystem": "システムに従う",
+    "startupLabel": "起動時",
+    "startupLast": "前回の設定を使う",
+    "startupDefault": "常に 4-7-8 で開く",
+    "customPatternTitle": "カスタム秒数",
+    "applyCustom": "適用",
+    "restorePreset": "初期値に戻す",
+    "customApplied": "カスタム設定を保存しました",
+    "presetRestored": "初期値に戻しました",
+    "hapticsAndAudioHint": "**端末の注意：**バイブは対応する Android ブラウザで動作します。マナーモードやアプリ切替時は一時停止します。",
+    "statsTitle": "練習ログ",
+    "statToday": "今日",
+    "statSessions": "回数",
+    "statMinutes": "合計分",
+    "statStreak": "連続日数",
+    "noLogsYet": "まだ記録がありません。",
+    "exportBackup": "JSON を書き出し",
+    "importBackup": "JSON を読み込み",
+    "clearLog": "記録を削除",
+    "logCleared": "記録を削除しました",
+    "backupExported": "バックアップを保存しました",
+    "backupImported": "バックアップを復元しました",
+    "backupInvalid": "無効なバックアップ JSON です。",
+    "privacyHint": "記録と設定は**この端末内のみ**に保存されます。広告・送信なし。",
+    "guidePatternsTitle": "呼吸法について",
+    "guide478": "**4-7-8 呼吸：**4 秒吸って 7 秒止め、8 秒吐きます。就寝前のリラックスに。",
+    "guideBox": "**ボックス呼吸：**4-4-4-4 秒の均一なリズムで集中を整えます。",
+    "guideCoherent": "**コヒーレント呼吸：**5.5 秒吸って 5.5 秒吐く穏やかなペース。",
+    "guideWimhof": "**Wim Hof 式：**30 回の深呼吸のあと息を止め、最後に深く吸って 15 秒キープ。**安全上：**必ず座るか横になり、水中や運転中は行わないでください。",
+    "guideShortcuts": "**キー操作：**Space 開始/停止、R リセット、M 消音、1–4 切替、? ヘルプ、Ctrl+S / ⌘S 保存。",
+    "moreApps": "TaiOne のほかのアプリを見る ↗",
+    "moreAppsAria": "TaiOne のほかのアプリを見る（新しいタブ）",
+    "errorFallback": "予期しないエラーが発生しました。",
+    "resetSettings": "設定をリセット",
+    "undo": "元に戻す"
+  },
+  "ko": {
+    "name": "한국어",
+    "pastTitle": "버전 기록",
+    "pastCurrent": "현재 버전",
+    "pastHint": "이전 버전은 새 탭에서 열리며 자동으로 업데이트되지 않습니다. 설정은 별도로 저장되며 현재 버전에는 영향을 주지 않습니다. HTML 파일도 받을 수 있습니다.",
+    "openPast": "열기",
+    "savePast": "다운로드",
+    "pastAll": "모든 버전 표시",
+    "pastLoading": "불러오는 중…",
+    "pastEmpty": "사용 가능한 이전 버전이 없습니다.",
+    "pastUnavailable": "인터넷 연결을 확인하고 버전 기록을 다시 여세요.",
+    "language": "언어",
+    "auto": "자동",
+    "help": "도움말",
+    "close": "닫기",
+    "installApple": "Safari에서 공유 → 홈 화면에 추가 → 추가를 탭하세요.",
+    "installAndroid": "Chrome에서 ⋮ 메뉴를 열고 설치 또는 홈 화면에 추가를 선택한 다음 화면 안내를 따르세요.",
+    "download": "오프라인 HTML 다운로드",
+    "browserUpdates": "브라우저에서는 열 때마다 업데이트를 확인합니다.",
+    "updates": "설치된 앱은 ‘업데이트 확인 및 설치’를 누를 때만 업데이트됩니다. 다음 실행부터 적용됩니다.",
+    "downloadHelp": "현재 버전을 오프라인 HTML로 저장합니다. 설치된 앱은 업데이트되지 않습니다. 업데이트 후 다시 다운로드하세요.",
+    "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
+    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청",
+    "clear": "초기화",
+    "checkUpdate": "업데이트 확인 및 설치",
+    "checking": "확인 중…",
+    "latest": "최신 버전입니다.",
+    "updated": "새 버전은 다음에 열 때 적용됩니다.",
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
+    "appName": "호흡 가이드",
+    "patternsAria": "호흡 패턴",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "박스",
+    "modeCoherentShort": "공명",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "수면 · 이완 · 4-7-8초",
+    "modeBoxDesc": "집중 · 안정 · 4-4-4-4초",
+    "modeCoherentDesc": "균형 · 5.5-5.5초",
+    "modeWimhofDesc": "활력 루틴 · 30회 호흡 + 참기",
+    "phaseReady": "준비",
+    "phaseInhale": "들이마시기",
+    "phaseHold": "멈추기",
+    "phaseExhale": "내쉬기",
+    "phaseHoldOut": "휴식",
+    "phasePowerIn": "깊게 마시기",
+    "phasePowerOut": "편하게 내쉬기",
+    "phaseRetention": "숨 참기",
+    "phaseRecovery": "회복 숨참기",
+    "phaseComplete": "완료",
+    "retentionShort": "참기",
+    "wimhofSafetyInline": "앉거나 누워서 진행하세요. 물속이나 운전 중에는 절대 금지입니다.",
+    "wimhofHintBreathing": "깊게 들이마시고 힘을 빼고 내쉬기",
+    "wimhofHintRetention": "숨을 쉬고 싶을 때 원을 탭하세요",
+    "wimhofHintRecovery": "깊게 마신 뒤 15초간 유지",
+    "start": "시작",
+    "pause": "일시정지",
+    "resume": "계속",
+    "restartSession": "다시 시작",
+    "finishHold": "참기 종료",
+    "resetLabel": "초기화",
+    "resetDoneToast": "세션을 초기화했습니다",
+    "soundOnLabel": "소리 켜짐 (탭하여 음소거)",
+    "soundOffLabel": "음소거됨 (탭하여 켜기)",
+    "toastMuted": "음소거",
+    "toastSoundOn": "소리 켜짐",
+    "pausedHint": "일시정지됨 — 준비되면 계속을 누르세요.",
+    "pausedBgHint": "화면을 벗어나 자동 일시정지되었습니다.",
+    "roundStatus": "{cur} / {total} 라운드",
+    "roundDoneHint": "{total}라운드 완료",
+    "savedLocally": "기기에 저장됨",
+    "completeMessage": "수고하셨습니다. 잠시 편하게 머문 뒤 일어나세요.",
+    "durSec": "{s}초",
+    "durMin": "{m}분",
+    "durMinSec": "{m}분 {s}초",
+    "shareSettings": "설정 링크 공유",
+    "shareSummary": "{app} · {mode} ({pattern}, {rounds}라운드)",
+    "shareCopied": "링크가 복사되었습니다",
+    "prefsTitle": "세션 설정",
+    "roundsLabel": "라운드 수",
+    "soundStyleLabel": "알림 소리",
+    "soundBowl": "싱잉볼",
+    "soundTone": "부드러운 음",
+    "soundOff": "무음",
+    "hapticsLabel": "진동 리듬",
+    "wakeLockLabel": "화면 꺼짐 방지",
+    "themeLabel": "테마",
+    "themeLight": "라이트",
+    "themeDark": "다크",
+    "themeSystem": "시스템 설정",
+    "startupLabel": "시작 설정",
+    "startupLast": "마지막 설정 유지",
+    "startupDefault": "항상 4-7-8로 시작",
+    "customPatternTitle": "사용자 지정(초)",
+    "applyCustom": "적용",
+    "restorePreset": "기본값 복원",
+    "customApplied": "설정이 저장되었습니다",
+    "presetRestored": "기본값으로 복원되었습니다",
+    "hapticsAndAudioHint": "**기기 안내:** 진동은 지원하는 Android 브라우저에서 작동하며, 백그라운드 이동 시 자동으로 일시정지됩니다.",
+    "statsTitle": "연습 기록",
+    "statToday": "오늘",
+    "statSessions": "총 횟수",
+    "statMinutes": "총 분",
+    "statStreak": "연속 일수",
+    "noLogsYet": "완료된 기록이 없습니다.",
+    "exportBackup": "JSON 백업 내보내기",
+    "importBackup": "JSON 백업 가져오기",
+    "clearLog": "기록 삭제",
+    "logCleared": "기록을 삭제했습니다",
+    "backupExported": "백업 파일을 저장했습니다",
+    "backupImported": "백업을 복원했습니다",
+    "backupInvalid": "올바른 JSON 백업 파일이 아닙니다.",
+    "privacyHint": "모든 기록은 **이 기기**에만 저장됩니다. 광고·업로드 없음.",
+    "guidePatternsTitle": "호흡법 안내",
+    "guide478": "**4-7-8 호흡:** 4초 마시고 7초 멈추고 8초 내쉽니다.",
+    "guideBox": "**박스 호흡:** 4-4-4-4초 균형 잡힌 호흡으로 집중력을 되찾습니다.",
+    "guideCoherent": "**공명 호흡:** 5.5초 마시고 5.5초 내쉬는 편안한 리듬.",
+    "guideWimhof": "**Wim Hof 방식:** 30회 깊은 호흡 후 내쉰 상태로 참기, 이후 15초 회복 숨참기. **안전:** 반드시 앉거나 누워서 하세요.",
+    "guideShortcuts": "**단축키:** Space 시작/일시정지, R 초기화, M 음소거, 1–4 모드, ? 도움말, Ctrl+S / ⌘S 저장.",
+    "moreApps": "TaiOne의 다른 앱 보기 ↗",
+    "moreAppsAria": "TaiOne의 다른 앱 보기 (새 탭)",
+    "errorFallback": "예기치 않은 오류가 발생했습니다.",
+    "resetSettings": "설정 초기화",
+    "undo": "실행 취소"
+  },
+  "es": {
+    "name": "Español",
+    "pastTitle": "Historial de versiones",
+    "pastCurrent": "Versión actual",
+    "pastHint": "Abre una versión fija en otra pestaña con ajustes independientes o descarga el archivo HTML. La versión actual no cambia.",
+    "openPast": "Abrir",
+    "savePast": "Descargar",
+    "pastAll": "Ver todas las versiones",
+    "pastLoading": "Cargando…",
+    "pastEmpty": "No hay versiones anteriores disponibles.",
+    "pastUnavailable": "Comprueba la conexión y vuelve a abrir el historial.",
+    "language": "Idioma",
+    "auto": "Automático",
+    "help": "Ayuda",
+    "close": "Cerrar",
+    "installApple": "En Safari, toca Compartir → Añadir a pantalla de inicio → Añadir.",
+    "installAndroid": "En Chrome, abre el menú ⋮, elige Instalar o Añadir a la pantalla de inicio y sigue las instrucciones.",
+    "download": "Descargar HTML sin conexión",
+    "browserUpdates": "El navegador busca actualizaciones al abrir la página.",
+    "updates": "Para actualizar la aplicación instalada, pulsa «Buscar e instalar actualizaciones». El cambio se aplicará al volver a abrirla.",
+    "downloadHelp": "Guarda la versión actual como HTML sin conexión. La descarga no actualiza la aplicación instalada. Vuelve a descargar el archivo tras actualizar.",
+    "fixedVersion": "El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva.",
+    "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    "feedback": "Reportar problema / sugerencia / idea",
+    "clear": "Borrar",
+    "checkUpdate": "Buscar e instalar actualizaciones",
+    "checking": "Buscando…",
+    "latest": "Ya tienes la última versión.",
+    "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
+    "appName": "Guía de respiración",
+    "patternsAria": "Patrones de respiración",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "Caja",
+    "modeCoherentShort": "Coherente",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "Descanso y sueño · 4-7-8 s",
+    "modeBoxDesc": "Enfoque sereno · 4-4-4-4 s",
+    "modeCoherentDesc": "Calma equilibrada · 5.5-5.5 s",
+    "modeWimhofDesc": "Energía · 30 respiraciones + apnea",
+    "phaseReady": "Listo",
+    "phaseInhale": "Inhala",
+    "phaseHold": "Mantén",
+    "phaseExhale": "Exhala",
+    "phaseHoldOut": "Pausa",
+    "phasePowerIn": "Inhala hondo",
+    "phasePowerOut": "Suelta",
+    "phaseRetention": "Apnea",
+    "phaseRecovery": "Recuperación",
+    "phaseComplete": "Listo",
+    "retentionShort": "Apnea",
+    "wimhofSafetyInline": "Practica sentado o acostado. Nunca en el agua ni conduciendo.",
+    "wimhofHintBreathing": "Inhala profundo, suelta suave",
+    "wimhofHintRetention": "Toca el círculo al terminar",
+    "wimhofHintRecovery": "Inhala hondo y mantén 15 s",
+    "start": "Iniciar",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "restartSession": "Repetir",
+    "finishHold": "Fin apnea",
+    "resetLabel": "Reiniciar sesión",
+    "resetDoneToast": "Sesión reiniciada",
+    "soundOnLabel": "Sonido activo",
+    "soundOffLabel": "En silencio",
+    "toastMuted": "Silenciado",
+    "toastSoundOn": "Sonido activo",
+    "pausedHint": "En pausa. Pulsa Reanudar.",
+    "pausedBgHint": "En pausa al salir de la pestaña.",
+    "roundStatus": "Ronda {cur} / {total}",
+    "roundDoneHint": "{total} rondas listas",
+    "savedLocally": "Guardado aquí",
+    "completeMessage": "Buen ritmo. Quédate un momento en calma antes de levantarte.",
+    "durSec": "{s} s",
+    "durMin": "{m} min",
+    "durMinSec": "{m} m {s} s",
+    "shareSettings": "Compartir ajuste",
+    "shareSummary": "{app} · {mode} ({pattern}, {rounds} rondas)",
+    "shareCopied": "Enlace copiado",
+    "prefsTitle": "Preferencias",
+    "roundsLabel": "Rondas",
+    "soundStyleLabel": "Sonido",
+    "soundBowl": "Cuenco",
+    "soundTone": "Tono suave",
+    "soundOff": "Silencio",
+    "hapticsLabel": "Vibración",
+    "wakeLockLabel": "Mantener pantalla encendida",
+    "themeLabel": "Apariencia",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "themeSystem": "Sistema",
+    "startupLabel": "Al abrir",
+    "startupLast": "Último ajuste",
+    "startupDefault": "Empezar en 4-7-8",
+    "customPatternTitle": "Ritmo personalizado (s)",
+    "applyCustom": "Aplicar",
+    "restorePreset": "Restaurar",
+    "customApplied": "Ritmo guardado",
+    "presetRestored": "Valores restaurados",
+    "hapticsAndAudioHint": "**Nota:** La vibración solo funciona en navegadores compatibles. Al cambiar de app, la sesión se pausa.",
+    "statsTitle": "Registro",
+    "statToday": "Hoy",
+    "statSessions": "Sesiones",
+    "statMinutes": "Minutos",
+    "statStreak": "Racha",
+    "noLogsYet": "Aún no hay sesiones.",
+    "exportBackup": "Exportar JSON",
+    "importBackup": "Importar JSON",
+    "clearLog": "Borrar registro",
+    "logCleared": "Registro borrado",
+    "backupExported": "Respaldo descargado",
+    "backupImported": "Respaldo restaurado",
+    "backupInvalid": "Archivo JSON no válido.",
+    "privacyHint": "Todos tus datos se quedan **en este dispositivo**. Sin anuncios ni subida.",
+    "guidePatternsTitle": "Métodos",
+    "guide478": "**4-7-8:** Inhala 4 s, mantén 7 s y exhala 8 s para relajarte.",
+    "guideBox": "**Caja:** 4-4-4-4 s para recuperar foco bajo presión.",
+    "guideCoherent": "**Coherente:** 5.5 s al inhalar y exhalar para equilibrar tu ritmo.",
+    "guideWimhof": "**Wim Hof:** 30 respiraciones, apnea tras exhalar y 15 s de recuperación. **Seguridad:** sentado o acostado; nunca en agua.",
+    "guideShortcuts": "**Atajos:** Espacio iniciar/pausar, R reiniciar, M silenciar, 1–4 cambiar, ? ayuda, Ctrl+S guardar.",
+    "moreApps": "Ver más apps de TaiOne ↗",
+    "moreAppsAria": "Ver más apps de TaiOne (nueva pestaña)",
+    "errorFallback": "Ocurrió un error inesperado.",
+    "resetSettings": "Restablecer",
+    "undo": "Deshacer"
+  },
+  "pt": {
+    "name": "Português",
+    "pastTitle": "Histórico de versões",
+    "pastCurrent": "Versão atual",
+    "pastHint": "Abra uma versão fixa em outra aba com configurações separadas ou baixe o arquivo HTML. A versão atual não muda.",
+    "openPast": "Abrir",
+    "savePast": "Baixar",
+    "pastAll": "Ver todas as versões",
+    "pastLoading": "Carregando…",
+    "pastEmpty": "Não há versões anteriores disponíveis.",
+    "pastUnavailable": "Confira a conexão e abra o histórico novamente.",
+    "language": "Idioma",
+    "auto": "Automático",
+    "help": "Ajuda",
+    "close": "Fechar",
+    "installApple": "No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar.",
+    "installAndroid": "No Chrome, abra o menu ⋮, escolha Instalar ou Adicionar à tela inicial e siga as instruções.",
+    "download": "Baixar HTML para uso offline",
+    "browserUpdates": "O navegador procura atualizações ao abrir a página.",
+    "updates": "Para atualizar o aplicativo instalado, toque em “Verificar e instalar atualizações”. A nova versão será usada na próxima abertura.",
+    "downloadHelp": "Salva a versão atual como HTML offline. O download não atualiza o aplicativo instalado. Baixe o arquivo novamente após atualizar.",
+    "fixedVersion": "O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente.",
+    "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
+    "feedback": "Relatar problema / sugestão / ideia",
+    "clear": "Limpar",
+    "checkUpdate": "Verificar e instalar atualizações",
+    "checking": "Verificando…",
+    "latest": "Você já tem a versão mais recente.",
+    "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
+    "appName": "Guia de respiração",
+    "patternsAria": "Padrões de respiração",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "Quadrada",
+    "modeCoherentShort": "Coerente",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "Relaxar e dormir · 4-7-8 s",
+    "modeBoxDesc": "Foco sereno · 4-4-4-4 s",
+    "modeCoherentDesc": "Equilíbrio · 5.5-5.5 s",
+    "modeWimhofDesc": "Energia · 30 respirações + pausa",
+    "phaseReady": "Pronto",
+    "phaseInhale": "Inspire",
+    "phaseHold": "Segure",
+    "phaseExhale": "Expire",
+    "phaseHoldOut": "Pausa",
+    "phasePowerIn": "Inspire fundo",
+    "phasePowerOut": "Solte",
+    "phaseRetention": "Retenção",
+    "phaseRecovery": "Recuperação",
+    "phaseComplete": "Concluído",
+    "retentionShort": "Retenção",
+    "wimhofSafetyInline": "Pratique sentado ou deitado. Nunca na água ou dirigindo.",
+    "wimhofHintBreathing": "Inspire fundo, solte leve",
+    "wimhofHintRetention": "Toque no círculo ao terminar",
+    "wimhofHintRecovery": "Inspire fundo por 15 s",
+    "start": "Iniciar",
+    "pause": "Pausar",
+    "resume": "Retomar",
+    "restartSession": "Recomeçar",
+    "finishHold": "Fim retenção",
+    "resetLabel": "Redefinir",
+    "resetDoneToast": "Sessão redefinida",
+    "soundOnLabel": "Som ativado",
+    "soundOffLabel": "Sem som",
+    "toastMuted": "Silenciado",
+    "toastSoundOn": "Som ativado",
+    "pausedHint": "Pausado. Toque em Retomar.",
+    "pausedBgHint": "Pausado ao sair da aba.",
+    "roundStatus": "Ciclo {cur} / {total}",
+    "roundDoneHint": "{total} ciclos concluídos",
+    "savedLocally": "Salvo aqui",
+    "completeMessage": "Ótimo ritmo. Descanse por alguns segundos antes de levantar.",
+    "durSec": "{s} s",
+    "durMin": "{m} min",
+    "durMinSec": "{m}m {s}s",
+    "shareSettings": "Compartilhar ajuste",
+    "shareSummary": "{app} · {mode} ({pattern}, {rounds} ciclos)",
+    "shareCopied": "Link copiado",
+    "prefsTitle": "Preferências",
+    "roundsLabel": "Ciclos",
+    "soundStyleLabel": "Som",
+    "soundBowl": "Tigela suave",
+    "soundTone": "Tom calmo",
+    "soundOff": "Silêncio",
+    "hapticsLabel": "Vibração",
+    "wakeLockLabel": "Manter tela acesa",
+    "themeLabel": "Tema",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "themeSystem": "Sistema",
+    "startupLabel": "Ao abrir",
+    "startupLast": "Último ajuste",
+    "startupDefault": "Começar em 4-7-8",
+    "customPatternTitle": "Ritmo personalizado (s)",
+    "applyCustom": "Aplicar",
+    "restorePreset": "Padrão",
+    "customApplied": "Ritmo salvo",
+    "presetRestored": "Padrão restaurado",
+    "hapticsAndAudioHint": "**Nota:** A vibração funciona em navegadores Android compatíveis. Ao sair do app, a sessão pausa.",
+    "statsTitle": "Histórico",
+    "statToday": "Hoje",
+    "statSessions": "Sessões",
+    "statMinutes": "Minutos",
+    "statStreak": "Sequência",
+    "noLogsYet": "Nenhuma sessão ainda.",
+    "exportBackup": "Exportar JSON",
+    "importBackup": "Importar JSON",
+    "clearLog": "Limpar",
+    "logCleared": "Histórico limpo",
+    "backupExported": "Backup baixado",
+    "backupImported": "Backup restaurado",
+    "backupInvalid": "JSON inválido.",
+    "privacyHint": "Tudo fica **neste dispositivo**. Sem anúncios nem upload.",
+    "guidePatternsTitle": "Métodos",
+    "guide478": "**4-7-8:** Inspire 4 s, segure 7 s e expire 8 s.",
+    "guideBox": "**Quadrada:** 4-4-4-4 s para manter foco estável.",
+    "guideCoherent": "**Coerente:** 5.5 s inspirando e expirando.",
+    "guideWimhof": "**Wim Hof:** 30 respirações, retenção e 15 s de recuperação. **Segurança:** sentado ou deitado; nunca na água.",
+    "guideShortcuts": "**Atalhos:** Espaço iniciar/pausar, R redefinir, M som, 1–4 modo, ? ajuda, Ctrl+S offline.",
+    "moreApps": "Ver mais apps de TaiOne ↗",
+    "moreAppsAria": "Ver mais apps de TaiOne (nova aba)",
+    "errorFallback": "Ocorreu um erro inesperado.",
+    "resetSettings": "Redefinir",
+    "undo": "Desfazer"
+  },
+  "fr": {
+    "name": "Français",
+    "pastTitle": "Historique des versions",
+    "pastCurrent": "Version actuelle",
+    "pastHint": "Ouvrez une version fixe dans un nouvel onglet avec ses propres réglages ou téléchargez le fichier HTML. La version actuelle reste inchangée.",
+    "openPast": "Ouvrir",
+    "savePast": "Télécharger",
+    "pastAll": "Voir toutes les versions",
+    "pastLoading": "Chargement…",
+    "pastEmpty": "Aucune version antérieure disponible.",
+    "pastUnavailable": "Vérifiez votre connexion et rouvrez l’historique.",
+    "language": "Langue",
+    "auto": "Automatique",
+    "help": "Aide",
+    "close": "Fermer",
+    "installApple": "Dans Safari, touchez Partager → Sur l’écran d’accueil → Ajouter.",
+    "installAndroid": "Dans Chrome, ouvrez le menu ⋮, choisissez Installer ou Ajouter à l’écran d’accueil, puis suivez les instructions.",
+    "download": "Télécharger le fichier HTML hors ligne",
+    "browserUpdates": "Le navigateur recherche les mises à jour à chaque ouverture.",
+    "updates": "Pour mettre à jour l’application installée, choisissez « Rechercher et installer les mises à jour ». La mise à jour prendra effet à la prochaine ouverture.",
+    "downloadHelp": "Enregistre la version actuelle en HTML hors ligne sans mettre à jour l’application installée. Téléchargez à nouveau le fichier après la mise à jour.",
+    "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
+    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
+    "feedback": "Signaler un bug / suggestion / idée",
+    "clear": "Effacer",
+    "checkUpdate": "Rechercher et installer les mises à jour",
+    "checking": "Vérification…",
+    "latest": "La version est à jour.",
+    "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
+    "appName": "Guide de respiration",
+    "patternsAria": "Modes de respiration",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "Carrée",
+    "modeCoherentShort": "Cohérente",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "Détente et sommeil · 4-7-8 s",
+    "modeBoxDesc": "Calme concentré · 4-4-4-4 s",
+    "modeCoherentDesc": "Équilibre doux · 5.5-5.5 s",
+    "modeWimhofDesc": "Énergie · 30 souffles + rétention",
+    "phaseReady": "Prêt",
+    "phaseInhale": "Inspirez",
+    "phaseHold": "Retenez",
+    "phaseExhale": "Expirez",
+    "phaseHoldOut": "Pause",
+    "phasePowerIn": "Grande insp.",
+    "phasePowerOut": "Relâchez",
+    "phaseRetention": "Rétention",
+    "phaseRecovery": "Récupération",
+    "phaseComplete": "Terminé",
+    "retentionShort": "Rétention",
+    "wimhofSafetyInline": "Pratiquez assis ou allongé. Jamais dans l’eau ni en conduisant.",
+    "wimhofHintBreathing": "Inspirez ample, relâchez sans effort",
+    "wimhofHintRetention": "Touchez le cercle pour finir",
+    "wimhofHintRecovery": "Inspirez et retenez 15 s",
+    "start": "Démarrer",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "restartSession": "Recommencer",
+    "finishHold": "Fin rétention",
+    "resetLabel": "Réinitialiser",
+    "resetDoneToast": "Session réinitialisée",
+    "soundOnLabel": "Son activé",
+    "soundOffLabel": "Son coupé",
+    "toastMuted": "Son coupé",
+    "toastSoundOn": "Son activé",
+    "pausedHint": "En pause. Appuyez sur Reprendre.",
+    "pausedBgHint": "Mis en pause en arrière-plan.",
+    "roundStatus": "Cycle {cur} / {total}",
+    "roundDoneHint": "{total} cycles terminés",
+    "savedLocally": "Enregistré ici",
+    "completeMessage": "Beau rythme. Prenez un instant calme avant de vous lever.",
+    "durSec": "{s} s",
+    "durMin": "{m} min",
+    "durMinSec": "{m} m {s} s",
+    "shareSettings": "Partager ce réglage",
+    "shareSummary": "{app} · {mode} ({pattern}, {rounds} cycles)",
+    "shareCopied": "Lien copié",
+    "prefsTitle": "Préférences",
+    "roundsLabel": "Cycles",
+    "soundStyleLabel": "Son",
+    "soundBowl": "Bol chantant",
+    "soundTone": "Note douce",
+    "soundOff": "Silencieux",
+    "hapticsLabel": "Vibrations",
+    "wakeLockLabel": "Garder l’écran allumé",
+    "themeLabel": "Thème",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeSystem": "Système",
+    "startupLabel": "Au lancement",
+    "startupLast": "Dernier réglage",
+    "startupDefault": "Toujours 4-7-8",
+    "customPatternTitle": "Rythme personnalisé (s)",
+    "applyCustom": "Appliquer",
+    "restorePreset": "Par défaut",
+    "customApplied": "Rythme enregistré",
+    "presetRestored": "Défaut restauré",
+    "hapticsAndAudioHint": "**Note :** Les vibrations fonctionnent sur Android compatible. Quitter l’onglet met en pause.",
+    "statsTitle": "Historique",
+    "statToday": "Aujourd’hui",
+    "statSessions": "Séances",
+    "statMinutes": "Minutes",
+    "statStreak": "Série",
+    "noLogsYet": "Aucune séance.",
+    "exportBackup": "Exporter JSON",
+    "importBackup": "Importer JSON",
+    "clearLog": "Effacer",
+    "logCleared": "Historique effacé",
+    "backupExported": "Sauvegarde prête",
+    "backupImported": "Sauvegarde restaurée",
+    "backupInvalid": "JSON invalide.",
+    "privacyHint": "Toutes vos données restent **sur cet appareil**. Sans pub ni cloud.",
+    "guidePatternsTitle": "Méthodes",
+    "guide478": "**4-7-8 :** Inspirez 4 s, retenez 7 s, expirez 8 s.",
+    "guideBox": "**Carrée :** 4-4-4-4 s pour un calme concentré.",
+    "guideCoherent": "**Cohérente :** 5.5 s inspiration et expiration.",
+    "guideWimhof": "**Wim Hof :** 30 souffles, rétention puis 15 s de récupération. **Sécurité :** assis ou allongé, jamais dans l’eau.",
+    "guideShortcuts": "**Raccourcis :** Espace démarrer/pause, R réinit., M muet, 1–4 mode, ? aide, Ctrl+S hors ligne.",
+    "moreApps": "Autres apps de TaiOne ↗",
+    "moreAppsAria": "Autres apps de TaiOne (nouvel onglet)",
+    "errorFallback": "Une erreur est survenue.",
+    "resetSettings": "Réinitialiser",
+    "undo": "Annuler"
+  },
+  "de": {
+    "name": "Deutsch",
+    "pastTitle": "Versionsverlauf",
+    "pastCurrent": "Aktuelle Version",
+    "pastHint": "Öffne eine feste Version mit eigenen Einstellungen in einem neuen Tab oder lade die HTML-Datei herunter. Die aktuelle Version bleibt unverändert.",
+    "openPast": "Öffnen",
+    "savePast": "Herunterladen",
+    "pastAll": "Alle Versionen anzeigen",
+    "pastLoading": "Wird geladen…",
+    "pastEmpty": "Keine älteren Versionen verfügbar.",
+    "pastUnavailable": "Prüfe die Internetverbindung und öffne den Versionsverlauf erneut.",
+    "language": "Sprache",
+    "auto": "Automatisch",
+    "help": "Hilfe",
+    "close": "Schließen",
+    "installApple": "In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen.",
+    "installAndroid": "Öffne in Chrome das Menü ⋮, wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und folge den Anweisungen.",
+    "download": "HTML für die Offline-Nutzung laden",
+    "browserUpdates": "Der Browser sucht bei jedem Öffnen nach Updates.",
+    "updates": "Zum Aktualisieren der installierten App „Updates suchen und installieren“ wählen. Die neue Version wird beim nächsten Öffnen aktiv.",
+    "downloadHelp": "Speichert die aktuelle Version als Offline-HTML. Die installierte App bleibt unverändert. Nach einem Update die Datei erneut herunterladen.",
+    "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
+    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    "feedback": "Problem melden / Vorschlag / Wunsch",
+    "clear": "Löschen",
+    "checkUpdate": "Updates suchen und installieren",
+    "checking": "Suche läuft…",
+    "latest": "Die Version ist aktuell.",
+    "updated": "Das Update wird beim nächsten Öffnen wirksam.",
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
+    "appName": "Atemguide",
+    "patternsAria": "Atemmuster",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "Box",
+    "modeCoherentShort": "Kohärent",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "Ruhe & Schlaf · 4-7-8 s",
+    "modeBoxDesc": "Ruhiger Fokus · 4-4-4-4 s",
+    "modeCoherentDesc": "Ausgleich · 5,5-5,5 s",
+    "modeWimhofDesc": "Energie · 30 Atemzüge + Pause",
+    "phaseReady": "Bereit",
+    "phaseInhale": "Einatmen",
+    "phaseHold": "Halten",
+    "phaseExhale": "Ausatmen",
+    "phaseHoldOut": "Pause",
+    "phasePowerIn": "Tief ein",
+    "phasePowerOut": "Locker aus",
+    "phaseRetention": "Atem halten",
+    "phaseRecovery": "Erholung",
+    "phaseComplete": "Fertig",
+    "retentionShort": "Halten",
+    "wimhofSafetyInline": "Nur im Sitzen oder Liegen. Nie im Wasser oder beim Fahren.",
+    "wimhofHintBreathing": "Tief einatmen, locker lösen",
+    "wimhofHintRetention": "Kreis tippen zum Beenden",
+    "wimhofHintRecovery": "Tief einatmen und 15 s halten",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Weiter",
+    "restartSession": "Neu starten",
+    "finishHold": "Halten Ende",
+    "resetLabel": "Zurücksetzen",
+    "resetDoneToast": "Sitzung zurückgesetzt",
+    "soundOnLabel": "Ton an",
+    "soundOffLabel": "Ton aus",
+    "toastMuted": "Stummgeschaltet",
+    "toastSoundOn": "Ton eingeschaltet",
+    "pausedHint": "Pausiert. Zum Fortfahren Weiter wählen.",
+    "pausedBgHint": "Im Hintergrund pausiert.",
+    "roundStatus": "Runde {cur} / {total}",
+    "roundDoneHint": "{total} Runden erledigt",
+    "savedLocally": "Lokal gespeichert",
+    "completeMessage": "Guter Rhythmus. Kurz ruhig bleiben, bevor du aufstehst.",
+    "durSec": "{s} s",
+    "durMin": "{m} Min.",
+    "durMinSec": "{m}m {s}s",
+    "shareSettings": "Einstellung teilen",
+    "shareSummary": "{app} · {mode} ({pattern}, {rounds} Runden)",
+    "shareCopied": "Link kopiert",
+    "prefsTitle": "Einstellungen",
+    "roundsLabel": "Runden",
+    "soundStyleLabel": "Signalton",
+    "soundBowl": "Klangschale",
+    "soundTone": "Sanfter Ton",
+    "soundOff": "Lautlos",
+    "hapticsLabel": "Vibration",
+    "wakeLockLabel": "Bildschirm wach halten",
+    "themeLabel": "Darstellung",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
+    "themeSystem": "System",
+    "startupLabel": "Beim Start",
+    "startupLast": "Letzte Einstellung",
+    "startupDefault": "Immer 4-7-8",
+    "customPatternTitle": "Eigenes Tempo (s)",
+    "applyCustom": "Übernehmen",
+    "restorePreset": "Standard",
+    "customApplied": "Tempo gespeichert",
+    "presetRestored": "Standard aktiv",
+    "hapticsAndAudioHint": "**Hinweis:** Vibration funktioniert auf unterstützten Android-Geräten. Beim Tabwechsel wird pausiert.",
+    "statsTitle": "Verlauf",
+    "statToday": "Heute",
+    "statSessions": "Sitzungen",
+    "statMinutes": "Minuten",
+    "statStreak": "Serie",
+    "noLogsYet": "Noch keine Einträge.",
+    "exportBackup": "JSON exportieren",
+    "importBackup": "JSON importieren",
+    "clearLog": "Löschen",
+    "logCleared": "Verlauf gelöscht",
+    "backupExported": "Sicherung gespeichert",
+    "backupImported": "Sicherung geladen",
+    "backupInvalid": "Ungültige JSON-Datei.",
+    "privacyHint": "Alle Daten bleiben **auf diesem Gerät**. Keine Werbung, kein Upload.",
+    "guidePatternsTitle": "Methoden",
+    "guide478": "**4-7-8:** 4 s einatmen, 7 s halten, 8 s ausatmen.",
+    "guideBox": "**Box:** 4-4-4-4 s für stabilen Fokus.",
+    "guideCoherent": "**Kohärent:** Je 5,5 s ein- und ausatmen.",
+    "guideWimhof": "**Wim Hof:** 30 tiefe Atemzüge, Atempause, dann 15 s Erholung. **Sicherheit:** sitzend oder liegend, nie im Wasser.",
+    "guideShortcuts": "**Tasten:** Leertaste Start/Pause, R Reset, M Stumm, 1–4 Modus, ? Hilfe, Strg+S speichern.",
+    "moreApps": "Weitere Apps von TaiOne ↗",
+    "moreAppsAria": "Weitere Apps von TaiOne (neuer Tab)",
+    "errorFallback": "Unerwarteter Fehler.",
+    "resetSettings": "Zurücksetzen",
+    "undo": "Rückgängig"
+  },
+  "it": {
+    "name": "Italiano",
+    "pastTitle": "Cronologia versioni",
+    "pastCurrent": "Versione attuale",
+    "pastHint": "Apri una versione fissa in una nuova scheda con impostazioni separate o scarica il file HTML. La versione attuale non cambia.",
+    "openPast": "Apri",
+    "savePast": "Scarica",
+    "pastAll": "Mostra tutte le versioni",
+    "pastLoading": "Caricamento…",
+    "pastEmpty": "Nessuna versione precedente disponibile.",
+    "pastUnavailable": "Controlla la connessione e riapri la cronologia.",
+    "language": "Lingua",
+    "auto": "Automatica",
+    "help": "Guida",
+    "close": "Chiudi",
+    "installApple": "In Safari tocca Condividi → Aggiungi alla schermata Home → Aggiungi.",
+    "installAndroid": "In Chrome, apri il menu ⋮, scegli Installa o Aggiungi a schermata Home e segui le istruzioni.",
+    "download": "Scarica HTML per l’uso offline",
+    "browserUpdates": "Il browser cerca aggiornamenti a ogni apertura.",
+    "updates": "Per aggiornare l’app installata, seleziona «Cerca e installa aggiornamenti». La nuova versione sarà attiva alla prossima apertura.",
+    "downloadHelp": "Salva la versione attuale come HTML offline senza aggiornare l’app installata. Scarica di nuovo il file dopo l’aggiornamento.",
+    "fixedVersion": "Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente.",
+    "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
+    "feedback": "Segnala problema / suggerimento / idea",
+    "clear": "Azzera",
+    "checkUpdate": "Cerca e installa aggiornamenti",
+    "checking": "Verifica in corso…",
+    "latest": "Hai già la versione più recente.",
+    "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
+    "appName": "Guida al respiro",
+    "patternsAria": "Schemi di respiro",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "Quadrata",
+    "modeCoherentShort": "Coerente",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "Relax e sonno · 4-7-8 s",
+    "modeBoxDesc": "Focus calmo · 4-4-4-4 s",
+    "modeCoherentDesc": "Equilibrio · 5.5-5.5 s",
+    "modeWimhofDesc": "Energia · 30 respiri + apnea",
+    "phaseReady": "Pronto",
+    "phaseInhale": "Inspira",
+    "phaseHold": "Trattieni",
+    "phaseExhale": "Espira",
+    "phaseHoldOut": "Pausa",
+    "phasePowerIn": "Inspira fondo",
+    "phasePowerOut": "Lascia andare",
+    "phaseRetention": "Apnea",
+    "phaseRecovery": "Recupero",
+    "phaseComplete": "Fatto",
+    "retentionShort": "Apnea",
+    "wimhofSafetyInline": "Pratica seduto o sdraiato. Mai in acqua o alla guida.",
+    "wimhofHintBreathing": "Inspira a fondo, rilascia",
+    "wimhofHintRetention": "Tocca il cerchio per finire",
+    "wimhofHintRecovery": "Inspira e mantieni 15 s",
+    "start": "Avvia",
+    "pause": "Pausa",
+    "resume": "Riprendi",
+    "restartSession": "Ripeti",
+    "finishHold": "Fine apnea",
+    "resetLabel": "Azzera",
+    "resetDoneToast": "Sessione azzerata",
+    "soundOnLabel": "Audio attivo",
+    "soundOffLabel": "Silenzioso",
+    "toastMuted": "Audio spento",
+    "toastSoundOn": "Audio attivo",
+    "pausedHint": "In pausa. Premi Riprendi.",
+    "pausedBgHint": "In pausa mentre eri fuori.",
+    "roundStatus": "Ciclo {cur} / {total}",
+    "roundDoneHint": "{total} cicli completati",
+    "savedLocally": "Salvato qui",
+    "completeMessage": "Ottimo ritmo. Prenditi un attimo prima di alzarti.",
+    "durSec": "{s} s",
+    "durMin": "{m} min",
+    "durMinSec": "{m}m {s}s",
+    "shareSettings": "Condividi preset",
+    "shareSummary": "{app} · {mode} ({pattern}, {rounds} cicli)",
+    "shareCopied": "Link copiato",
+    "prefsTitle": "Preferenze",
+    "roundsLabel": "Cicli",
+    "soundStyleLabel": "Suono",
+    "soundBowl": "Campana",
+    "soundTone": "Nota dolce",
+    "soundOff": "Silenzio",
+    "hapticsLabel": "Vibrazione",
+    "wakeLockLabel": "Tieni schermo acceso",
+    "themeLabel": "Aspetto",
+    "themeLight": "Chiaro",
+    "themeDark": "Scuro",
+    "themeSystem": "Sistema",
+    "startupLabel": "All’avvio",
+    "startupLast": "Ultimo preset",
+    "startupDefault": "Sempre 4-7-8",
+    "customPatternTitle": "Ritmo personalizzato (s)",
+    "applyCustom": "Applica",
+    "restorePreset": "Predefinito",
+    "customApplied": "Ritmo salvato",
+    "presetRestored": "Predefinito ripristinato",
+    "hapticsAndAudioHint": "**Nota:** La vibrazione funziona sui browser Android compatibili.",
+    "statsTitle": "Registro",
+    "statToday": "Oggi",
+    "statSessions": "Sessioni",
+    "statMinutes": "Minuti",
+    "statStreak": "Serie",
+    "noLogsYet": "Nessuna sessione.",
+    "exportBackup": "Esporta JSON",
+    "importBackup": "Importa JSON",
+    "clearLog": "Cancella",
+    "logCleared": "Registro cancellato",
+    "backupExported": "Backup scaricato",
+    "backupImported": "Backup ripristinato",
+    "backupInvalid": "JSON non valido.",
+    "privacyHint": "Tutti i dati restano **su questo dispositivo**.",
+    "guidePatternsTitle": "Metodi",
+    "guide478": "**4-7-8:** Inspira 4 s, trattieni 7 s, espira 8 s.",
+    "guideBox": "**Quadrata:** 4-4-4-4 s per calmare e concentrare.",
+    "guideCoherent": "**Coerente:** 5.5 s inspiro ed espiro.",
+    "guideWimhof": "**Wim Hof:** 30 respiri, apnea e 15 s di recupero. **Sicurezza:** seduto o sdraiato; mai in acqua.",
+    "guideShortcuts": "**Tasti:** Spazio avvia/pausa, R azzera, M muto, 1–4 modo, ? guida, Ctrl+S salva.",
+    "moreApps": "Altre app di TaiOne ↗",
+    "moreAppsAria": "Altre app di TaiOne (nuova scheda)",
+    "errorFallback": "Errore imprevisto.",
+    "resetSettings": "Ripristina",
+    "undo": "Annulla"
+  },
+  "ru": {
+    "name": "Русский",
+    "pastTitle": "История версий",
+    "pastCurrent": "Текущая версия",
+    "pastHint": "Откройте версию без автообновлений в новой вкладке с отдельными настройками или скачайте HTML-файл. Текущая версия не изменится.",
+    "openPast": "Открыть",
+    "savePast": "Скачать",
+    "pastAll": "Все версии",
+    "pastLoading": "Загрузка…",
+    "pastEmpty": "Нет доступных предыдущих версий.",
+    "pastUnavailable": "Проверьте подключение и снова откройте историю версий.",
+    "language": "Язык",
+    "auto": "Автоматически",
+    "help": "Справка",
+    "close": "Закрыть",
+    "installApple": "В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить».",
+    "installAndroid": "В Chrome откройте меню ⋮, выберите «Установить» или «Добавить на главный экран» и следуйте инструкциям.",
+    "download": "Скачать HTML для работы офлайн",
+    "browserUpdates": "При каждом открытии браузер проверяет обновления.",
+    "updates": "Чтобы обновить установленное приложение, нажмите «Проверить и установить обновления». Новая версия откроется при следующем запуске.",
+    "downloadHelp": "Сохраните текущую версию в автономный HTML-файл. Скачивание не обновляет установленное приложение. После обновления скачайте файл снова.",
+    "fixedVersion": "HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз.",
+    "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
+    "feedback": "Сообщить о проблеме / идея / пожелание",
+    "clear": "Сброс",
+    "checkUpdate": "Проверить и установить обновления",
+    "checking": "Проверка…",
+    "latest": "У вас последняя версия.",
+    "updated": "Новая версия будет доступна при следующем запуске.",
+    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
+    "appName": "Дыхательный гид",
+    "patternsAria": "Режимы дыхания",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "Квадрат",
+    "modeCoherentShort": "Ровное",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "Отдых и сон · 4-7-8 с",
+    "modeBoxDesc": "Фокус · 4-4-4-4 с",
+    "modeCoherentDesc": "Баланс · 5.5-5.5 с",
+    "modeWimhofDesc": "Бодрость · 30 вдохов + задержка",
+    "phaseReady": "Готово",
+    "phaseInhale": "Вдох",
+    "phaseHold": "Пауза",
+    "phaseExhale": "Выдох",
+    "phaseHoldOut": "Отдых",
+    "phasePowerIn": "Глубокий вдох",
+    "phasePowerOut": "Выдох",
+    "phaseRetention": "Задержка",
+    "phaseRecovery": "Восстановление",
+    "phaseComplete": "Готово",
+    "retentionShort": "Задержка",
+    "wimhofSafetyInline": "Практикуйте сидя или лёжа. Не в воде и не за рулём.",
+    "wimhofHintBreathing": "Глубокий вдох, мягкий выдох",
+    "wimhofHintRetention": "Нажмите на круг, когда готовы",
+    "wimhofHintRecovery": "Глубокий вдох на 15 с",
+    "start": "Начать",
+    "pause": "Пауза",
+    "resume": "Продолжить",
+    "restartSession": "Сначала",
+    "finishHold": "Конец паузы",
+    "resetLabel": "Сброс",
+    "resetDoneToast": "Сессия сброшена",
+    "soundOnLabel": "Звук вкл.",
+    "soundOffLabel": "Без звука",
+    "toastMuted": "Звук выкл.",
+    "toastSoundOn": "Звук вкл.",
+    "pausedHint": "Пауза. Нажмите «Продолжить».",
+    "pausedBgHint": "Автопауза при переключении вкладки.",
+    "roundStatus": "Круг {cur} / {total}",
+    "roundDoneHint": "Завершено: {total}",
+    "savedLocally": "Сохранено локально",
+    "completeMessage": "Ровный ритм. Посидите спокойно перед тем, как встать.",
+    "durSec": "{s} с",
+    "durMin": "{m} мин",
+    "durMinSec": "{m} м {s} с",
+    "shareSettings": "Поделиться ссылкой",
+    "shareSummary": "{app} · {mode} ({pattern}, {rounds} кругов)",
+    "shareCopied": "Ссылка скопирована",
+    "prefsTitle": "Настройки",
+    "roundsLabel": "Круги",
+    "soundStyleLabel": "Звук",
+    "soundBowl": "Чаша",
+    "soundTone": "Мягкий тон",
+    "soundOff": "Без звука",
+    "hapticsLabel": "Вибрация",
+    "wakeLockLabel": "Не гасить экран",
+    "themeLabel": "Тема",
+    "themeLight": "Светлая",
+    "themeDark": "Тёмная",
+    "themeSystem": "Система",
+    "startupLabel": "При запуске",
+    "startupLast": "Последний режим",
+    "startupDefault": "Всегда 4-7-8",
+    "customPatternTitle": "Свой ритм (с)",
+    "applyCustom": "Применить",
+    "restorePreset": "Сброс",
+    "customApplied": "Ритм сохранён",
+    "presetRestored": "По умолчанию",
+    "hapticsAndAudioHint": "**Совет:** вибрация работает на совместимых Android-браузерах.",
+    "statsTitle": "Журнал",
+    "statToday": "Сегодня",
+    "statSessions": "Сессий",
+    "statMinutes": "Минут",
+    "statStreak": "Серия",
+    "noLogsYet": "Пока нет записей.",
+    "exportBackup": "Экспорт JSON",
+    "importBackup": "Импорт JSON",
+    "clearLog": "Очистить",
+    "logCleared": "Журнал очищен",
+    "backupExported": "Резервная копия сохранена",
+    "backupImported": "Данные восстановлены",
+    "backupInvalid": "Неверный файл JSON.",
+    "privacyHint": "Данные хранятся **только на этом устройстве**.",
+    "guidePatternsTitle": "Методики",
+    "guide478": "**4-7-8:** вдох 4 с, задержка 7 с, выдох 8 с.",
+    "guideBox": "**Квадрат:** 4-4-4-4 с для спокойной концентрации.",
+    "guideCoherent": "**Ровное:** 5.5 с вдох и 5.5 с выдох.",
+    "guideWimhof": "**Wim Hof:** 30 вдохов, задержка и 15 с восстановления. **Безопасность:** сидя или лёжа, не в воде.",
+    "guideShortcuts": "**Клавиши:** Пробел старт/пауза, R сброс, M звук, 1–4 режим, ? справка, Ctrl+S сохранить.",
+    "moreApps": "Другие приложения TaiOne ↗",
+    "moreAppsAria": "Другие приложения TaiOne (новая вкладка)",
+    "errorFallback": "Произошла ошибка.",
+    "resetSettings": "Сбросить",
+    "undo": "Отмена"
+  },
+  "tr": {
+    "name": "Türkçe",
+    "pastTitle": "Sürüm geçmişi",
+    "pastCurrent": "Geçerli sürüm",
+    "pastHint": "Ayarları ayrı tutulan sabit bir sürümü yeni sekmede açın veya HTML dosyasını indirin. Geçerli sürüm değişmez.",
+    "openPast": "Aç",
+    "savePast": "İndir",
+    "pastAll": "Tüm sürümleri göster",
+    "pastLoading": "Yükleniyor…",
+    "pastEmpty": "Önceki sürüm yok.",
+    "pastUnavailable": "Bağlantıyı kontrol edip sürüm geçmişini yeniden açın.",
+    "language": "Dil",
+    "auto": "Otomatik",
+    "help": "Yardım",
+    "close": "Kapat",
+    "installApple": "Safari’de Paylaş → Ana Ekrana Ekle → Ekle seçeneklerine dokunun.",
+    "installAndroid": "Chrome’da ⋮ menüsünü açın, Yükle veya Ana ekrana ekle seçeneğine dokunun ve talimatları izleyin.",
+    "download": "Çevrimdışı HTML dosyasını indir",
+    "browserUpdates": "Tarayıcı her açılışta güncellemeleri denetler.",
+    "updates": "Yüklü uygulamayı güncellemek için “Güncellemeleri denetle ve yükle” seçeneğine dokunun. Yeni sürüm bir sonraki açılışta etkinleşir.",
+    "downloadHelp": "Geçerli sürümü çevrimdışı HTML olarak kaydeder. Yüklü uygulama güncellenmez. Güncellemeden sonra dosyayı yeniden indirin.",
+    "fixedVersion": "HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin.",
+    "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
+    "feedback": "Sorun bildir / öneri / yeni uygulama isteği",
+    "clear": "Sıfırla",
+    "checkUpdate": "Güncellemeleri denetle ve yükle",
+    "checking": "Kontrol ediliyor…",
+    "latest": "Sürüm güncel.",
+    "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
+    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
+    "appName": "Nefes Rehberi",
+    "patternsAria": "Nefes modları",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "Kutu",
+    "modeCoherentShort": "Dengeli",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "Rahatlama ve uyku · 4-7-8 sn",
+    "modeBoxDesc": "Odak · 4-4-4-4 sn",
+    "modeCoherentDesc": "Denge · 5.5-5.5 sn",
+    "modeWimhofDesc": "Enerji · 30 nefes + tutma",
+    "phaseReady": "Hazır",
+    "phaseInhale": "Al",
+    "phaseHold": "Tut",
+    "phaseExhale": "Ver",
+    "phaseHoldOut": "Bekle",
+    "phasePowerIn": "Derin al",
+    "phasePowerOut": "Bırak",
+    "phaseRetention": "Nefes tut",
+    "phaseRecovery": "Toparlanma",
+    "phaseComplete": "Bitti",
+    "retentionShort": "Tutma",
+    "wimhofSafetyInline": "Oturarak veya uzanarak yapın. Suda veya araç kullanırken asla.",
+    "wimhofHintBreathing": "Derin al, rahatça ver",
+    "wimhofHintRetention": "Hazır olunca daireye dokun",
+    "wimhofHintRecovery": "Derin al ve 15 sn tut",
+    "start": "Başlat",
+    "pause": "Duraklat",
+    "resume": "Devam",
+    "restartSession": "Tekrar",
+    "finishHold": "Tutmayı bitir",
+    "resetLabel": "Sıfırla",
+    "resetDoneToast": "Oturum sıfırlandı",
+    "soundOnLabel": "Ses açık",
+    "soundOffLabel": "Sessiz",
+    "toastMuted": "Sessize alındı",
+    "toastSoundOn": "Ses açıldı",
+    "pausedHint": "Duraklatıldı.",
+    "pausedBgHint": "Arka planda duraklatıldı.",
+    "roundStatus": "Tur {cur} / {total}",
+    "roundDoneHint": "{total} tur tamam",
+    "savedLocally": "Cihazda saklandı",
+    "completeMessage": "Harika tempo. Kalkmadan önce kısa bir an dinlenin.",
+    "durSec": "{s} sn",
+    "durMin": "{m} dk",
+    "durMinSec": "{m} dk {s} sn",
+    "shareSettings": "Ayarı paylaş",
+    "shareSummary": "{app} · {mode} ({pattern}, {rounds} tur)",
+    "shareCopied": "Bağlantı kopyalandı",
+    "prefsTitle": "Tercihler",
+    "roundsLabel": "Tur",
+    "soundStyleLabel": "Ses",
+    "soundBowl": "Çanak",
+    "soundTone": "Yumuşak ton",
+    "soundOff": "Sessiz",
+    "hapticsLabel": "Titreşim",
+    "wakeLockLabel": "Ekranı açık tut",
+    "themeLabel": "Tema",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "themeSystem": "Sistem",
+    "startupLabel": "Açılışta",
+    "startupLast": "Son ayar",
+    "startupDefault": "Her zaman 4-7-8",
+    "customPatternTitle": "Özel tempo (sn)",
+    "applyCustom": "Uygula",
+    "restorePreset": "Varsayılan",
+    "customApplied": "Kaydedildi",
+    "presetRestored": "Sıfırlandı",
+    "hapticsAndAudioHint": "**Not:** Titreşim desteklenen Android tarayıcılarda çalışır.",
+    "statsTitle": "Kayıt",
+    "statToday": "Bugün",
+    "statSessions": "Oturum",
+    "statMinutes": "Dakika",
+    "statStreak": "Seri",
+    "noLogsYet": "Henüz kayıt yok.",
+    "exportBackup": "JSON dışa aktar",
+    "importBackup": "JSON içe aktar",
+    "clearLog": "Temizle",
+    "logCleared": "Kayıtlar silindi",
+    "backupExported": "Yedek indirildi",
+    "backupImported": "Yedek yüklendi",
+    "backupInvalid": "Geçersiz JSON.",
+    "privacyHint": "Tüm veriler **bu cihazda** kalır.",
+    "guidePatternsTitle": "Yöntemler",
+    "guide478": "**4-7-8:** 4 sn al, 7 sn tut, 8 sn ver.",
+    "guideBox": "**Kutu:** 4-4-4-4 sn dengeli odak.",
+    "guideCoherent": "**Dengeli:** 5.5 sn al ve ver.",
+    "guideWimhof": "**Wim Hof:** 30 nefes, tutma ve 15 sn toparlanma. **Güvenlik:** oturarak yapın; suda asla.",
+    "guideShortcuts": "**Kısayollar:** Boşluk başlat/duraklat, R sıfırla, M sessiz, 1–4 mod, ? yardım, Ctrl+S kaydet.",
+    "moreApps": "TaiOne’ın diğer uygulamaları ↗",
+    "moreAppsAria": "TaiOne’ın diğer uygulamaları (yeni sekme)",
+    "errorFallback": "Beklenmeyen bir hata oluştu.",
+    "resetSettings": "Sıfırla",
+    "undo": "Geri al"
+  },
+  "ar": {
+    "name": "العربية",
+    "pastTitle": "سجل الإصدارات",
+    "pastCurrent": "الإصدار الحالي",
+    "pastHint": "افتح إصدارًا ثابتًا بإعدادات مستقلة في علامة تبويب جديدة أو نزّل ملف HTML. لن يتغير الإصدار الحالي.",
+    "openPast": "فتح",
+    "savePast": "تنزيل",
+    "pastAll": "عرض كل الإصدارات",
+    "pastLoading": "جارٍ التحميل…",
+    "pastEmpty": "لا توجد إصدارات سابقة متاحة.",
+    "pastUnavailable": "تحقق من الاتصال بالإنترنت وافتح سجل الإصدارات مجددًا.",
+    "language": "اللغة",
+    "auto": "تلقائي",
+    "help": "المساعدة",
+    "close": "إغلاق",
+    "installApple": "في Safari اختر مشاركة ← إضافة إلى الشاشة الرئيسية ← إضافة.",
+    "installAndroid": "في Chrome، افتح قائمة ⋮ واختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية»، ثم اتبع التعليمات.",
+    "download": "تنزيل ملف HTML للعمل دون اتصال",
+    "browserUpdates": "يتحقق المتصفح من التحديثات عند كل فتح.",
+    "updates": "لتحديث التطبيق المثبّت، اختر «التحقق من التحديثات وتثبيتها». يسري التحديث عند فتح التطبيق مجددًا.",
+    "downloadHelp": "احفظ الإصدار الحالي كملف HTML للاستخدام دون اتصال. لا يؤدي التنزيل إلى تحديث التطبيق المثبّت. نزّل الملف مجددًا بعد التحديث.",
+    "fixedVersion": "لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث.",
+    "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية",
+    "clear": "مسح",
+    "checkUpdate": "التحقق من التحديثات وتثبيتها",
+    "checking": "جارٍ التحقّق…",
+    "latest": "لديك أحدث إصدار.",
+    "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
+    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
+    "appName": "موجّه التنفس",
+    "patternsAria": "أنماط التنفس",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "المربع",
+    "modeCoherentShort": "متوازن",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "استرخاء ونوم · 4-7-8 ث",
+    "modeBoxDesc": "تركيز هادئ · 4-4-4-4 ث",
+    "modeCoherentDesc": "توازن · 5.5-5.5 ث",
+    "modeWimhofDesc": "نشاط · 30 نفسًا + حبس",
+    "phaseReady": "جاهز",
+    "phaseInhale": "شهيق",
+    "phaseHold": "حبس",
+    "phaseExhale": "زفير",
+    "phaseHoldOut": "توقف",
+    "phasePowerIn": "شهيق عميق",
+    "phasePowerOut": "إرخاء",
+    "phaseRetention": "حبس النفس",
+    "phaseRecovery": "استعادة",
+    "phaseComplete": "تم",
+    "retentionShort": "حبس",
+    "wimhofSafetyInline": "مارسه جالسًا أو مستلقيًا. لا تمارسه في الماء أو أثناء القيادة.",
+    "wimhofHintBreathing": "شهيق عميق وزفير مريح",
+    "wimhofHintRetention": "المس الدائرة عند الرغبة بالتنفس",
+    "wimhofHintRecovery": "شهيق عميق وحبس 15 ثانية",
+    "start": "ابدأ",
+    "pause": "إيقاف مؤقت",
+    "resume": "متابعة",
+    "restartSession": "إعادة",
+    "finishHold": "إنهاء الحبس",
+    "resetLabel": "إعادة الضبط",
+    "resetDoneToast": "تمت إعادة الضبط",
+    "soundOnLabel": "الصوت مفعّل",
+    "soundOffLabel": "صامت",
+    "toastMuted": "تم كتم الصوت",
+    "toastSoundOn": "تم تفعيل الصوت",
+    "pausedHint": "متوقف مؤقتًا.",
+    "pausedBgHint": "توقف مؤقتًا عند مغادرة الصفحة.",
+    "roundStatus": "الجولة {cur} / {total}",
+    "roundDoneHint": "اكتملت {total} جولات",
+    "savedLocally": "محفوظ محليًا",
+    "completeMessage": "إيقاع رائع. استرح قليلًا قبل الوقوف.",
+    "durSec": "{s} ث",
+    "durMin": "{m} د",
+    "durMinSec": "{m} د {s} ث",
+    "shareSettings": "مشاركة الإعداد",
+    "shareSummary": "{app} · {mode} ({pattern}، {rounds} جولات)",
+    "shareCopied": "تم نسخ الرابط",
+    "prefsTitle": "التفضيلات",
+    "roundsLabel": "الجولات",
+    "soundStyleLabel": "الصوت",
+    "soundBowl": "وعاء هادئ",
+    "soundTone": "نغمة ناعمة",
+    "soundOff": "صامت",
+    "hapticsLabel": "الاهتزاز",
+    "wakeLockLabel": "إبقاء الشاشة مضاءة",
+    "themeLabel": "المظهر",
+    "themeLight": "فاتح",
+    "themeDark": "داكن",
+    "themeSystem": "النظام",
+    "startupLabel": "عند الفتح",
+    "startupLast": "آخر إعداد",
+    "startupDefault": "دائمًا 4-7-8",
+    "customPatternTitle": "إيقاع مخصّص (ث)",
+    "applyCustom": "تطبيق",
+    "restorePreset": "افتراضي",
+    "customApplied": "تم الحفظ",
+    "presetRestored": "تمت الاستعادة",
+    "hapticsAndAudioHint": "**ملاحظة:** يعمل الاهتزاز على متصفحات Android المدعومة.",
+    "statsTitle": "السجل",
+    "statToday": "اليوم",
+    "statSessions": "الجلسات",
+    "statMinutes": "الدقائق",
+    "statStreak": "التتابع",
+    "noLogsYet": "لا توجد جلسات بعد.",
+    "exportBackup": "تصدير JSON",
+    "importBackup": "استيراد JSON",
+    "clearLog": "مسح السجل",
+    "logCleared": "تم مسح السجل",
+    "backupExported": "تم تنزيل النسخة",
+    "backupImported": "تمت الاستعادة",
+    "backupInvalid": "ملف JSON غير صالح.",
+    "privacyHint": "تبقى جميع البيانات **على هذا الجهاز** فقط.",
+    "guidePatternsTitle": "الطرق",
+    "guide478": "**4-7-8:** شهيق 4 ث، حبس 7 ث، زفير 8 ث.",
+    "guideBox": "**المربع:** 4-4-4-4 ث لتركيز مستقر.",
+    "guideCoherent": "**متوازن:** 5.5 ث للشهيق والزفير.",
+    "guideWimhof": "**Wim Hof:** 30 نفسًا ثم حبس ثم 15 ث للاستعادة. **الأمان:** جالسًا أو مستلقيًا فقط.",
+    "guideShortcuts": "**اختصارات:** مسافة بدء/إيقاف، R ضبط، M كتم، 1–4 نمط، ? مساعدة، Ctrl+S حفظ.",
+    "moreApps": "تطبيقات أخرى من TaiOne ↗",
+    "moreAppsAria": "تطبيقات أخرى من TaiOne (علامة تبويب جديدة)",
+    "errorFallback": "حدث خطأ غير متوقع.",
+    "resetSettings": "إعادة الضبط",
+    "undo": "تراجع"
+  },
+  "hi": {
+    "name": "हिन्दी",
+    "pastTitle": "संस्करण इतिहास",
+    "pastCurrent": "मौजूदा संस्करण",
+    "pastHint": "अलग सेटिंग वाला पुराना संस्करण नए टैब में खोलें या HTML फ़ाइल डाउनलोड करें। यह अपने आप अपडेट नहीं होगा और मौजूदा संस्करण नहीं बदलेगा।",
+    "openPast": "खोलें",
+    "savePast": "डाउनलोड करें",
+    "pastAll": "सभी संस्करण दिखाएँ",
+    "pastLoading": "लोड हो रहा है…",
+    "pastEmpty": "कोई पुराना संस्करण उपलब्ध नहीं है।",
+    "pastUnavailable": "इंटरनेट कनेक्शन जाँचें और इतिहास फिर से खोलें।",
+    "language": "भाषा",
+    "auto": "स्वचालित",
+    "help": "सहायता",
+    "close": "बंद करें",
+    "installApple": "Safari में शेयर करें → होम स्क्रीन पर जोड़ें → जोड़ें पर टैप करें।",
+    "installAndroid": "Chrome में ⋮ मेन्यू खोलें, इंस्टॉल करें या होम स्क्रीन पर जोड़ें चुनें और निर्देशों का पालन करें।",
+    "download": "ऑफ़लाइन इस्तेमाल के लिए HTML डाउनलोड करें",
+    "browserUpdates": "ब्राउज़र हर बार खोलने पर अपडेट जाँचता है।",
+    "updates": "इंस्टॉल किए गए ऐप को अपडेट करने के लिए “अपडेट देखें और इंस्टॉल करें” चुनें। अगली बार खोलने पर नया संस्करण चलेगा।",
+    "downloadHelp": "मौजूदा संस्करण को ऑफ़लाइन HTML फ़ाइल में सहेजें। डाउनलोड से इंस्टॉल किया गया ऐप अपडेट नहीं होगा। अपडेट के बाद फ़ाइल फिर डाउनलोड करें।",
+    "fixedVersion": "इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।",
+    "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
+    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध",
+    "clear": "रीसेट",
+    "checkUpdate": "अपडेट देखें और इंस्टॉल करें",
+    "checking": "जाँच जारी है…",
+    "latest": "आपके पास नवीनतम संस्करण है।",
+    "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
+    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
+    "appName": "श्वास गाइड",
+    "patternsAria": "श्वास पैटर्न",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "बॉक्स",
+    "modeCoherentShort": "संतुलित",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "नींद और विश्राम · 4-7-8 से.",
+    "modeBoxDesc": "शांत एकाग्रता · 4-4-4-4 से.",
+    "modeCoherentDesc": "संतुलन · 5.5-5.5 से.",
+    "modeWimhofDesc": "ऊर्जा · 30 श्वास + रोक",
+    "phaseReady": "तैयार",
+    "phaseInhale": "साँस लें",
+    "phaseHold": "रोकें",
+    "phaseExhale": "छोड़ें",
+    "phaseHoldOut": "विराम",
+    "phasePowerIn": "गहरी साँस",
+    "phasePowerOut": "ढील दें",
+    "phaseRetention": "श्वास रोकें",
+    "phaseRecovery": "रिकवरी",
+    "phaseComplete": "पूर्ण",
+    "retentionShort": "रोक",
+    "wimhofSafetyInline": "बैठकर या लेटकर करें। पानी में या ड्राइविंग के दौरान कभी नहीं।",
+    "wimhofHintBreathing": "गहरा भरें, सहज छोड़ें",
+    "wimhofHintRetention": "तैयार हों तो वृत्त पर टैप करें",
+    "wimhofHintRecovery": "गहरी साँस लेकर 15 से. रोकें",
+    "start": "शुरू करें",
+    "pause": "रोकें",
+    "resume": "जारी रखें",
+    "restartSession": "फिर से",
+    "finishHold": "रोक समाप्त",
+    "resetLabel": "रीसेट",
+    "resetDoneToast": "सत्र रीसेट हुआ",
+    "soundOnLabel": "ध्वनि चालू",
+    "soundOffLabel": "म्यूट",
+    "toastMuted": "म्यूट हुआ",
+    "toastSoundOn": "ध्वनि चालू",
+    "pausedHint": "रुका हुआ।",
+    "pausedBgHint": "पृष्ठ बदलने पर रुक गया।",
+    "roundStatus": "राउंड {cur} / {total}",
+    "roundDoneHint": "{total} राउंड पूर्ण",
+    "savedLocally": "डिवाइस पर सहेजा",
+    "completeMessage": "अच्छा क्रम। उठने से पहले थोड़ा शांत बैठें।",
+    "durSec": "{s} से.",
+    "durMin": "{m} मि.",
+    "durMinSec": "{m}मि {s}से",
+    "shareSettings": "लिंक साझा करें",
+    "shareSummary": "{app} · {mode} ({pattern}, {rounds} राउंड)",
+    "shareCopied": "लिंक कॉपी हुआ",
+    "prefsTitle": "पसंद",
+    "roundsLabel": "राउंड",
+    "soundStyleLabel": "ध्वनि",
+    "soundBowl": "बाउल",
+    "soundTone": "कोमल स्वर",
+    "soundOff": "मौन",
+    "hapticsLabel": "वाइब्रेशन",
+    "wakeLockLabel": "स्क्रीन चालू रखें",
+    "themeLabel": "थीम",
+    "themeLight": "हल्का",
+    "themeDark": "गहरा",
+    "themeSystem": "सिस्टम",
+    "startupLabel": "खुलने पर",
+    "startupLast": "पिछली सेटिंग",
+    "startupDefault": "हमेशा 4-7-8",
+    "customPatternTitle": "कस्टम गति (से.)",
+    "applyCustom": "लागू करें",
+    "restorePreset": "डिफ़ॉल्ट",
+    "customApplied": "सहेजा गया",
+    "presetRestored": "डिफ़ॉल्ट लागू",
+    "hapticsAndAudioHint": "**नोट:** वाइब्रेशन समर्थित Android ब्राउज़र पर काम करता है।",
+    "statsTitle": "लॉग",
+    "statToday": "आज",
+    "statSessions": "सत्र",
+    "statMinutes": "मिनट",
+    "statStreak": "लगातार दिन",
+    "noLogsYet": "अभी कोई रिकॉर्ड नहीं।",
+    "exportBackup": "JSON निर्यात",
+    "importBackup": "JSON आयात",
+    "clearLog": "साफ़ करें",
+    "logCleared": "लॉग साफ़ हुआ",
+    "backupExported": "बैकअप सहेजा",
+    "backupImported": "बैकअप वापस आया",
+    "backupInvalid": "अमान्य JSON।",
+    "privacyHint": "सभी डेटा **इसी डिवाइस** पर रहता है।",
+    "guidePatternsTitle": "विधियाँ",
+    "guide478": "**4-7-8:** 4 से. लें, 7 से. रोकें, 8 से. छोड़ें।",
+    "guideBox": "**बॉक्स:** शांत एकाग्रता के लिए 4-4-4-4 से.।",
+    "guideCoherent": "**संतुलित:** 5.5 से. लें और छोड़ें।",
+    "guideWimhof": "**Wim Hof:** 30 साँसें, रोक और 15 से. रिकवरी। **सुरक्षा:** बैठकर या लेटकर करें।",
+    "guideShortcuts": "**शॉर्टकट:** Space शुरू/रोकें, R रीसेट, M म्यूट, 1–4 मोड, ? सहायता, Ctrl+S सहेजें।",
+    "moreApps": "TaiOne के अन्य ऐप देखें ↗",
+    "moreAppsAria": "TaiOne के अन्य ऐप (नया टैब)",
+    "errorFallback": "एक अप्रत्याशित त्रुटि हुई।",
+    "resetSettings": "रीसेट",
+    "undo": "पूर्ववत"
+  },
+  "bn": {
+    "name": "বাংলা",
+    "pastTitle": "সংস্করণের ইতিহাস",
+    "pastCurrent": "বর্তমান সংস্করণ",
+    "pastHint": "আলাদা সেটিংসসহ পুরোনো সংস্করণ নতুন ট্যাবে খুলুন বা HTML ফাইল ডাউনলোড করুন। এটি নিজে থেকে আপডেট হবে না এবং বর্তমান সংস্করণ বদলাবে না।",
+    "openPast": "খুলুন",
+    "savePast": "ডাউনলোড",
+    "pastAll": "সব সংস্করণ দেখুন",
+    "pastLoading": "লোড হচ্ছে…",
+    "pastEmpty": "কোনো পুরোনো সংস্করণ নেই।",
+    "pastUnavailable": "ইন্টারনেট সংযোগ দেখে আবার ইতিহাস খুলুন।",
+    "language": "ভাষা",
+    "auto": "স্বয়ংক্রিয়",
+    "help": "সহায়তা",
+    "close": "বন্ধ করুন",
+    "installApple": "Safari-তে শেয়ার → হোম স্ক্রিনে যোগ করুন → যোগ করুন চাপুন।",
+    "installAndroid": "Chrome-এ ⋮ মেনু খুলুন, ইনস্টল করুন বা হোম স্ক্রিনে যোগ করুন বেছে নিন এবং নির্দেশনা অনুসরণ করুন।",
+    "download": "অফলাইনে ব্যবহারের জন্য HTML ডাউনলোড করুন",
+    "browserUpdates": "ব্রাউজার প্রতিবার খোলার সময় আপডেট খোঁজে।",
+    "updates": "ইনস্টল করা অ্যাপ আপডেট করতে “আপডেট খুঁজুন ও ইনস্টল করুন” বেছে নিন। পরের বার খুললে নতুন সংস্করণ চালু হবে।",
+    "downloadHelp": "বর্তমান সংস্করণ অফলাইন HTML ফাইল হিসেবে রাখুন। ডাউনলোড করলে ইনস্টল করা অ্যাপ আপডেট হয় না। আপডেটের পর আবার ডাউনলোড করুন।",
+    "fixedVersion": "ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।",
+    "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
+    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ",
+    "clear": "মুছুন",
+    "checkUpdate": "আপডেট খুঁজুন ও ইনস্টল করুন",
+    "checking": "যাচাই চলছে…",
+    "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
+    "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
+    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+    "appName": "শ্বাস গাইড",
+    "patternsAria": "শ্বাসের ধরন",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "বক্স",
+    "modeCoherentShort": "সমতল",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "ঘুম ও বিশ্রাম · 4-7-8 সে.",
+    "modeBoxDesc": "মনোযোগ · 4-4-4-4 সে.",
+    "modeCoherentDesc": "ভারসাম্য · 5.5-5.5 সে.",
+    "modeWimhofDesc": "শক্তি · 30 শ্বাস + ধরে রাখা",
+    "phaseReady": "প্রস্তুত",
+    "phaseInhale": "শ্বাস নিন",
+    "phaseHold": "ধরুন",
+    "phaseExhale": "ছাড়ুন",
+    "phaseHoldOut": "বিরতি",
+    "phasePowerIn": "গভীর শ্বাস",
+    "phasePowerOut": "ছাড়ুন",
+    "phaseRetention": "ধরে রাখা",
+    "phaseRecovery": "পুনরুদ্ধার",
+    "phaseComplete": "সম্পন্ন",
+    "retentionShort": "ধরা",
+    "wimhofSafetyInline": "বসে বা শুয়ে করুন। পানিতে বা গাড়ি চালানোর সময় নয়।",
+    "wimhofHintBreathing": "গভীর শ্বাস নিয়ে আলতো ছাড়ুন",
+    "wimhofHintRetention": "শেষ হলে বৃত্তে ট্যাপ করুন",
+    "wimhofHintRecovery": "গভীর শ্বাস নিয়ে 15 সে. ধরুন",
+    "start": "শুরু",
+    "pause": "বিরতি",
+    "resume": "চালু",
+    "restartSession": "আবার",
+    "finishHold": "ধরা শেষ",
+    "resetLabel": "রিসেট",
+    "resetDoneToast": "রিসেট হয়েছে",
+    "soundOnLabel": "শব্দ চালু",
+    "soundOffLabel": "নীরব",
+    "toastMuted": "নীরব",
+    "toastSoundOn": "শব্দ চালু",
+    "pausedHint": "বিরতিতে আছে।",
+    "pausedBgHint": "অন্য ট্যাবে যাওয়ায় থেমে গেছে।",
+    "roundStatus": "রাউন্ড {cur} / {total}",
+    "roundDoneHint": "{total} রাউন্ড শেষ",
+    "savedLocally": "ডিভাইসে সংরক্ষিত",
+    "completeMessage": "সুন্দর ছন্দ। ওঠার আগে একটু স্থির হয়ে বসুন।",
+    "durSec": "{s} সে.",
+    "durMin": "{m} মি.",
+    "durMinSec": "{m}মি {s}সে",
+    "shareSettings": "লিংক শেয়ার",
+    "shareSummary": "{app} · {mode} ({pattern}, {rounds} রাউন্ড)",
+    "shareCopied": "লিংক কপি হয়েছে",
+    "prefsTitle": "পছন্দসমূহ",
+    "roundsLabel": "রাউন্ড",
+    "soundStyleLabel": "শব্দ",
+    "soundBowl": "বাটি",
+    "soundTone": "মৃদু সুর",
+    "soundOff": "নীরব",
+    "hapticsLabel": "কম্পন",
+    "wakeLockLabel": "স্ক্রিন চালু রাখুন",
+    "themeLabel": "থিম",
+    "themeLight": "হালকা",
+    "themeDark": "অন্ধকার",
+    "themeSystem": "সিস্টেম",
+    "startupLabel": "শুরুতে",
+    "startupLast": "শেষ সেটিংস",
+    "startupDefault": "সর্বদা 4-7-8",
+    "customPatternTitle": "কাস্টম ছন্দ (সে.)",
+    "applyCustom": "প্রয়োগ",
+    "restorePreset": "ডিফল্ট",
+    "customApplied": "সংরক্ষিত",
+    "presetRestored": "পুনরুদ্ধার",
+    "hapticsAndAudioHint": "**নোট:** সমর্থিত Android ব্রাউজারে কম্পন কাজ করে।",
+    "statsTitle": "রেকর্ড",
+    "statToday": "আজ",
+    "statSessions": "সেশন",
+    "statMinutes": "মিনিট",
+    "statStreak": "টানা দিন",
+    "noLogsYet": "এখনও কোনো রেকর্ড নেই।",
+    "exportBackup": "JSON রপ্তানি",
+    "importBackup": "JSON আমদানি",
+    "clearLog": "মুছুন",
+    "logCleared": "রেকর্ড মুছেছে",
+    "backupExported": "ব্যাকআপ নামানো হয়েছে",
+    "backupImported": "পুনরুদ্ধার হয়েছে",
+    "backupInvalid": "অবৈধ JSON।",
+    "privacyHint": "সব তথ্য **এই ডিভাইসেই** থাকে।",
+    "guidePatternsTitle": "পদ্ধতি",
+    "guide478": "**4-7-8:** 4 সে. নিন, 7 সে. ধরুন, 8 সে. ছাড়ুন।",
+    "guideBox": "**বক্স:** 4-4-4-4 সে. শান্ত মনোযোগের জন্য।",
+    "guideCoherent": "**সমতল:** 5.5 সে. নেওয়া ও ছাড়া।",
+    "guideWimhof": "**Wim Hof:** 30 শ্বাস, ধরে রাখা ও 15 সে. পুনরুদ্ধার। **নিরাপত্তা:** বসে বা শুয়ে করুন।",
+    "guideShortcuts": "**শর্টকাট:** Space শুরু/বিরতি, R রিসেট, M নীরব, 1–4 মোড, ? সাহায্য, Ctrl+S সেভ।",
+    "moreApps": "TaiOne-এর আরও অ্যাপ ↗",
+    "moreAppsAria": "TaiOne-এর আরও অ্যাপ (নতুন ট্যাব)",
+    "errorFallback": "অপ্রত্যাশিত ত্রুটি হয়েছে।",
+    "resetSettings": "রিসেট",
+    "undo": "পূর্বাবস্থা"
+  },
+  "id": {
+    "name": "Bahasa Indonesia",
+    "pastTitle": "Riwayat versi",
+    "pastCurrent": "Versi saat ini",
+    "pastHint": "Buka versi tetap di tab baru dengan pengaturan terpisah atau unduh file HTML. Versi saat ini tidak berubah.",
+    "openPast": "Buka",
+    "savePast": "Unduh",
+    "pastAll": "Tampilkan semua versi",
+    "pastLoading": "Memuat…",
+    "pastEmpty": "Belum ada versi sebelumnya.",
+    "pastUnavailable": "Periksa koneksi internet dan buka kembali riwayat versi.",
+    "language": "Bahasa",
+    "auto": "Otomatis",
+    "help": "Bantuan",
+    "close": "Tutup",
+    "installApple": "Di Safari, ketuk Bagikan → Tambah ke Layar Utama → Tambah.",
+    "installAndroid": "Di Chrome, buka menu ⋮, pilih Instal atau Tambahkan ke layar utama, lalu ikuti petunjuknya.",
+    "download": "Unduh HTML untuk penggunaan offline",
+    "browserUpdates": "Browser memeriksa pembaruan setiap kali dibuka.",
+    "updates": "Untuk memperbarui aplikasi terinstal, pilih “Periksa dan instal pembaruan”. Versi baru berlaku saat aplikasi dibuka kembali.",
+    "downloadHelp": "Simpan versi saat ini sebagai HTML luring. Unduhan tidak memperbarui aplikasi terinstal. Unduh kembali setelah memperbarui aplikasi.",
+    "fixedVersion": "File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru.",
+    "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
+    "feedback": "Laporkan masalah / saran / ide aplikasi",
+    "clear": "Hapus",
+    "checkUpdate": "Periksa dan instal pembaruan",
+    "checking": "Memeriksa…",
+    "latest": "Versi sudah terbaru.",
+    "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
+    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
+    "appName": "Panduan Napas",
+    "patternsAria": "Pola napas",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "Kotak",
+    "modeCoherentShort": "Koheren",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "Rileks & tidur · 4-7-8 dtk",
+    "modeBoxDesc": "Fokus tenang · 4-4-4-4 dtk",
+    "modeCoherentDesc": "Seimbang · 5.5-5.5 dtk",
+    "modeWimhofDesc": "Energi · 30 napas + tahan",
+    "phaseReady": "Siap",
+    "phaseInhale": "Tarik",
+    "phaseHold": "Tahan",
+    "phaseExhale": "Hembuskan",
+    "phaseHoldOut": "Jeda",
+    "phasePowerIn": "Tarik dalam",
+    "phasePowerOut": "Lepaskan",
+    "phaseRetention": "Tahan napas",
+    "phaseRecovery": "Pemulihan",
+    "phaseComplete": "Selesai",
+    "retentionShort": "Tahan",
+    "wimhofSafetyInline": "Lakukan sambil duduk atau berbaring. Jangan di air atau saat menyetir.",
+    "wimhofHintBreathing": "Tarik penuh, hembuskan rileks",
+    "wimhofHintRetention": "Ketuk lingkaran saat siap",
+    "wimhofHintRecovery": "Tarik dalam dan tahan 15 dtk",
+    "start": "Mulai",
+    "pause": "Jeda",
+    "resume": "Lanjut",
+    "restartSession": "Ulangi",
+    "finishHold": "Akhiri tahan",
+    "resetLabel": "Atur ulang",
+    "resetDoneToast": "Sesi diatur ulang",
+    "soundOnLabel": "Suara aktif",
+    "soundOffLabel": "Senyap",
+    "toastMuted": "Disenyapkan",
+    "toastSoundOn": "Suara aktif",
+    "pausedHint": "Dijeda.",
+    "pausedBgHint": "Dijeda saat berpindah aplikasi.",
+    "roundStatus": "Putaran {cur} / {total}",
+    "roundDoneHint": "{total} putaran selesai",
+    "savedLocally": "Tersimpan di perangkat",
+    "completeMessage": "Ritme yang baik. Tenang sejenak sebelum berdiri.",
+    "durSec": "{s} dtk",
+    "durMin": "{m} mnt",
+    "durMinSec": "{m}m {s}d",
+    "shareSettings": "Bagikan preset",
+    "shareSummary": "{app} · {mode} ({pattern}, {rounds} putaran)",
+    "shareCopied": "Tautan disalin",
+    "prefsTitle": "Preferensi",
+    "roundsLabel": "Putaran",
+    "soundStyleLabel": "Suara",
+    "soundBowl": "Mangkuk",
+    "soundTone": "Nada lembut",
+    "soundOff": "Senyap",
+    "hapticsLabel": "Getaran",
+    "wakeLockLabel": "Layar tetap menyala",
+    "themeLabel": "Tema",
+    "themeLight": "Terang",
+    "themeDark": "Gelap",
+    "themeSystem": "Sistem",
+    "startupLabel": "Saat dibuka",
+    "startupLast": "Preset terakhir",
+    "startupDefault": "Selalu 4-7-8",
+    "customPatternTitle": "Tempo khusus (dtk)",
+    "applyCustom": "Terapkan",
+    "restorePreset": "Default",
+    "customApplied": "Tersimpan",
+    "presetRestored": "Dipulihkan",
+    "hapticsAndAudioHint": "**Catatan:** Getaran didukung di browser Android tertentu.",
+    "statsTitle": "Catatan",
+    "statToday": "Hari ini",
+    "statSessions": "Sesi",
+    "statMinutes": "Menit",
+    "statStreak": "Beruntun",
+    "noLogsYet": "Belum ada catatan.",
+    "exportBackup": "Ekspor JSON",
+    "importBackup": "Impor JSON",
+    "clearLog": "Hapus",
+    "logCleared": "Catatan dihapus",
+    "backupExported": "Cadangan diunduh",
+    "backupImported": "Cadangan dipulihkan",
+    "backupInvalid": "JSON tidak valid.",
+    "privacyHint": "Semua data hanya disimpan **di perangkat ini**.",
+    "guidePatternsTitle": "Metode",
+    "guide478": "**4-7-8:** Tarik 4 dtk, tahan 7 dtk, hembuskan 8 dtk.",
+    "guideBox": "**Kotak:** 4-4-4-4 dtk untuk fokus tenang.",
+    "guideCoherent": "**Koheren:** 5.5 dtk tarik dan hembuskan.",
+    "guideWimhof": "**Wim Hof:** 30 napas, tahan, lalu 15 dtk pemulihan. **Keamanan:** duduk atau berbaring saja.",
+    "guideShortcuts": "**Pintasan:** Spasi mulai/jeda, R reset, M senyap, 1–4 mode, ? bantuan, Ctrl+S simpan.",
+    "moreApps": "Lihat aplikasi TaiOne lainnya ↗",
+    "moreAppsAria": "Lihat aplikasi TaiOne lainnya (tab baru)",
+    "errorFallback": "Terjadi kesalahan tak terduga.",
+    "resetSettings": "Atur ulang",
+    "undo": "Urungkan"
+  },
+  "vi": {
+    "name": "Tiếng Việt",
+    "pastTitle": "Lịch sử phiên bản",
+    "pastCurrent": "Phiên bản hiện tại",
+    "pastHint": "Mở phiên bản cố định trong thẻ mới với cài đặt riêng hoặc tải tệp HTML. Phiên bản hiện tại không thay đổi.",
+    "openPast": "Mở",
+    "savePast": "Tải xuống",
+    "pastAll": "Hiện tất cả phiên bản",
+    "pastLoading": "Đang tải…",
+    "pastEmpty": "Chưa có phiên bản cũ.",
+    "pastUnavailable": "Kiểm tra kết nối rồi mở lại lịch sử phiên bản.",
+    "language": "Ngôn ngữ",
+    "auto": "Tự động",
+    "help": "Hướng dẫn",
+    "close": "Đóng",
+    "installApple": "Trong Safari, chạm Chia sẻ → Thêm vào MH chính → Thêm.",
+    "installAndroid": "Trong Chrome, mở trình đơn ⋮, chọn Cài đặt hoặc Thêm vào màn hình chính rồi làm theo hướng dẫn.",
+    "download": "Tải tệp HTML dùng ngoại tuyến",
+    "browserUpdates": "Trình duyệt kiểm tra cập nhật mỗi khi mở.",
+    "updates": "Để cập nhật ứng dụng đã cài, chọn “Kiểm tra và cài đặt bản cập nhật”. Phiên bản mới có hiệu lực vào lần mở tiếp theo.",
+    "downloadHelp": "Lưu phiên bản hiện tại dưới dạng HTML ngoại tuyến. Việc tải xuống không cập nhật ứng dụng đã cài. Hãy tải lại tệp sau khi cập nhật.",
+    "fixedVersion": "Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn.",
+    "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
+    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng",
+    "clear": "Xóa",
+    "checkUpdate": "Kiểm tra và cài đặt bản cập nhật",
+    "checking": "Đang kiểm tra…",
+    "latest": "Bạn đang dùng phiên bản mới nhất.",
+    "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
+    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
+    "appName": "Hướng dẫn thở",
+    "patternsAria": "Chế độ thở",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "Hộp",
+    "modeCoherentShort": "Cân bằng",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "Thư giãn & ngủ · 4-7-8 giây",
+    "modeBoxDesc": "Tập trung · 4-4-4-4 giây",
+    "modeCoherentDesc": "Nhịp đều · 5.5-5.5 giây",
+    "modeWimhofDesc": "Tỉnh táo · 30 hơi + nín thở",
+    "phaseReady": "Sẵn sàng",
+    "phaseInhale": "Hít vào",
+    "phaseHold": "Giữ",
+    "phaseExhale": "Thở ra",
+    "phaseHoldOut": "Nghỉ",
+    "phasePowerIn": "Hít sâu",
+    "phasePowerOut": "Thả lỏng",
+    "phaseRetention": "Nín thở",
+    "phaseRecovery": "Hồi phục",
+    "phaseComplete": "Xong",
+    "retentionShort": "Nín thở",
+    "wimhofSafetyInline": "Tập khi ngồi hoặc nằm. Không tập dưới nước hay khi lái xe.",
+    "wimhofHintBreathing": "Hít sâu, thả lỏng khi thở ra",
+    "wimhofHintRetention": "Chạm vòng tròn để kết thúc",
+    "wimhofHintRecovery": "Hít sâu và giữ 15 giây",
+    "start": "Bắt đầu",
+    "pause": "Tạm dừng",
+    "resume": "Tiếp tục",
+    "restartSession": "Tập lại",
+    "finishHold": "Hết nín thở",
+    "resetLabel": "Đặt lại",
+    "resetDoneToast": "Đã đặt lại phiên",
+    "soundOnLabel": "Đang bật âm",
+    "soundOffLabel": "Đang tắt tiếng",
+    "toastMuted": "Đã tắt tiếng",
+    "toastSoundOn": "Đã bật âm",
+    "pausedHint": "Đang tạm dừng.",
+    "pausedBgHint": "Tạm dừng khi chuyển trang.",
+    "roundStatus": "Vòng {cur} / {total}",
+    "roundDoneHint": "Hoàn tất {total} vòng",
+    "savedLocally": "Đã lưu trên máy",
+    "completeMessage": "Nhịp rất ổn. Nghỉ một chút trước khi đứng dậy.",
+    "durSec": "{s} giây",
+    "durMin": "{m} phút",
+    "durMinSec": "{m}p {s}g",
+    "shareSettings": "Chia sẻ cài đặt",
+    "shareSummary": "{app} · {mode} ({pattern}, {rounds} vòng)",
+    "shareCopied": "Đã sao chép liên kết",
+    "prefsTitle": "Tùy chọn",
+    "roundsLabel": "Số vòng",
+    "soundStyleLabel": "Âm báo",
+    "soundBowl": "Chuông bát",
+    "soundTone": "Âm dịu",
+    "soundOff": "Im lặng",
+    "hapticsLabel": "Rung nhẹ",
+    "wakeLockLabel": "Giữ sáng màn hình",
+    "themeLabel": "Giao diện",
+    "themeLight": "Sáng",
+    "themeDark": "Tối",
+    "themeSystem": "Hệ thống",
+    "startupLabel": "Khi mở",
+    "startupLast": "Cài đặt gần nhất",
+    "startupDefault": "Luôn bắt đầu 4-7-8",
+    "customPatternTitle": "Tự chỉnh nhịp (giây)",
+    "applyCustom": "Áp dụng",
+    "restorePreset": "Mặc định",
+    "customApplied": "Đã lưu nhịp",
+    "presetRestored": "Đã khôi phục",
+    "hapticsAndAudioHint": "**Lưu ý:** Rung chỉ hoạt động trên trình duyệt Android hỗ trợ.",
+    "statsTitle": "Nhật ký",
+    "statToday": "Hôm nay",
+    "statSessions": "Số buổi",
+    "statMinutes": "Phút",
+    "statStreak": "Chuỗi ngày",
+    "noLogsYet": "Chưa có dữ liệu.",
+    "exportBackup": "Xuất JSON",
+    "importBackup": "Nhập JSON",
+    "clearLog": "Xóa",
+    "logCleared": "Đã xóa nhật ký",
+    "backupExported": "Đã tải bản sao lưu",
+    "backupImported": "Đã khôi phục",
+    "backupInvalid": "Tệp JSON không hợp lệ.",
+    "privacyHint": "Dữ liệu chỉ nằm **trên thiết bị này**.",
+    "guidePatternsTitle": "Các phương pháp",
+    "guide478": "**4-7-8:** Hít 4s, giữ 7s, thở ra 8s.",
+    "guideBox": "**Hộp:** 4-4-4-4s giúp tập trung ổn định.",
+    "guideCoherent": "**Cân bằng:** 5.5s hít vào và thở ra.",
+    "guideWimhof": "**Wim Hof:** 30 hơi sâu, nín thở rồi giữ 15s hồi phục. **An toàn:** ngồi hoặc nằm.",
+    "guideShortcuts": "**Phím tắt:** Space bắt đầu/dừng, R đặt lại, M tắt tiếng, 1–4 chế độ, ? trợ giúp, Ctrl+S lưu.",
+    "moreApps": "Xem thêm ứng dụng TaiOne ↗",
+    "moreAppsAria": "Xem thêm ứng dụng TaiOne (tab mới)",
+    "errorFallback": "Đã xảy ra lỗi không mong muốn.",
+    "resetSettings": "Đặt lại",
+    "undo": "Hoàn tác"
+  },
+  "th": {
+    "name": "ไทย",
+    "pastTitle": "ประวัติเวอร์ชัน",
+    "pastCurrent": "เวอร์ชันปัจจุบัน",
+    "pastHint": "เปิดเวอร์ชันเก่าที่ไม่อัปเดตอัตโนมัติในแท็บใหม่โดยแยกการตั้งค่า หรือดาวน์โหลดไฟล์ HTML เวอร์ชันปัจจุบันจะไม่เปลี่ยนแปลง",
+    "openPast": "เปิด",
+    "savePast": "ดาวน์โหลด",
+    "pastAll": "แสดงทุกเวอร์ชัน",
+    "pastLoading": "กำลังโหลด…",
+    "pastEmpty": "ไม่มีเวอร์ชันเก่าให้ใช้",
+    "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง",
+    "language": "ภาษา",
+    "auto": "อัตโนมัติ",
+    "help": "วิธีใช้",
+    "close": "ปิด",
+    "installApple": "ใน Safari แตะแชร์ → เพิ่มไปยังหน้าจอโฮม → เพิ่ม",
+    "installAndroid": "ใน Chrome ให้เปิดเมนู ⋮ เลือกติดตั้งหรือเพิ่มลงในหน้าจอหลัก แล้วทำตามคำแนะนำ",
+    "download": "ดาวน์โหลด HTML สำหรับใช้ออฟไลน์",
+    "browserUpdates": "เบราว์เซอร์จะตรวจสอบการอัปเดตทุกครั้งที่เปิด",
+    "updates": "หากต้องการอัปเดตแอปที่ติดตั้ง ให้เลือก “ตรวจสอบและติดตั้งการอัปเดต” เวอร์ชันใหม่จะมีผลเมื่อเปิดครั้งถัดไป",
+    "downloadHelp": "บันทึกเวอร์ชันปัจจุบันเป็นไฟล์ HTML ออฟไลน์ การดาวน์โหลดจะไม่อัปเดตแอปที่ติดตั้ง โปรดดาวน์โหลดไฟล์อีกครั้งหลังอัปเดต",
+    "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง",
+    "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่",
+    "clear": "ล้าง",
+    "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต",
+    "checking": "กำลังตรวจสอบ…",
+    "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
+    "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "appName": "ตัวช่วยหายใจ",
+    "patternsAria": "รูปแบบการหายใจ",
+    "mode478Short": "4-7-8",
+    "modeBoxShort": "กล่อง",
+    "modeCoherentShort": "สมดุล",
+    "modeWimhofShort": "Wim Hof",
+    "mode478Desc": "ผ่อนคลายและนอนหลับ · 4-7-8 วิ",
+    "modeBoxDesc": "โฟกัสนิ่ง · 4-4-4-4 วิ",
+    "modeCoherentDesc": "สมดุล · 5.5-5.5 วิ",
+    "modeWimhofDesc": "เพิ่มพลัง · 30 ครั้ง + กลั้น",
+    "phaseReady": "พร้อม",
+    "phaseInhale": "หายใจเข้า",
+    "phaseHold": "กลั้น",
+    "phaseExhale": "หายใจออก",
+    "phaseHoldOut": "พัก",
+    "phasePowerIn": "สูดลึก",
+    "phasePowerOut": "ปล่อยสบาย",
+    "phaseRetention": "กลั้นลม",
+    "phaseRecovery": "ฟื้นฟู",
+    "phaseComplete": "เสร็จสิ้น",
+    "retentionShort": "กลั้น",
+    "wimhofSafetyInline": "ฝึกขณะนั่งหรือนอนเท่านั้น ห้ามทำในน้ำหรือขณะขับรถ",
+    "wimhofHintBreathing": "สูดลึก ปล่อยออกอย่างผ่อนคลาย",
+    "wimhofHintRetention": "แตะวงกลมเมื่อต้องการหายใจ",
+    "wimhofHintRecovery": "สูดลึกและกลั้น 15 วินาที",
+    "start": "เริ่ม",
+    "pause": "พัก",
+    "resume": "ทำต่อ",
+    "restartSession": "เริ่มใหม่",
+    "finishHold": "จบการกลั้น",
+    "resetLabel": "รีเซ็ต",
+    "resetDoneToast": "รีเซ็ตแล้ว",
+    "soundOnLabel": "เปิดเสียง",
+    "soundOffLabel": "ปิดเสียง",
+    "toastMuted": "ปิดเสียงแล้ว",
+    "toastSoundOn": "เปิดเสียงแล้ว",
+    "pausedHint": "พักชั่วคราว",
+    "pausedBgHint": "พักอัตโนมัติเมื่อสลับหน้า",
+    "roundStatus": "รอบ {cur} / {total}",
+    "roundDoneHint": "ครบ {total} รอบ",
+    "savedLocally": "บันทึกในเครื่อง",
+    "completeMessage": "จังหวะดีมาก พักนิ่ง ๆ สักครู่ก่อนลุกขึ้น",
+    "durSec": "{s} วิ",
+    "durMin": "{m} นาที",
+    "durMinSec": "{m}น {s}ว",
+    "shareSettings": "แชร์การตั้งค่า",
+    "shareSummary": "{app} · {mode} ({pattern}, {rounds} รอบ)",
+    "shareCopied": "คัดลอกลิงก์แล้ว",
+    "prefsTitle": "การตั้งค่า",
+    "roundsLabel": "รอบ",
+    "soundStyleLabel": "เสียง",
+    "soundBowl": "ขันทิเบต",
+    "soundTone": "เสียงนุ่ม",
+    "soundOff": "เงียบ",
+    "hapticsLabel": "การสั่น",
+    "wakeLockLabel": "เปิดหน้าจอค้างไว้",
+    "themeLabel": "ธีม",
+    "themeLight": "สว่าง",
+    "themeDark": "มืด",
+    "themeSystem": "ตามระบบ",
+    "startupLabel": "เมื่อเปิด",
+    "startupLast": "ค่าล่าสุด",
+    "startupDefault": "เริ่มที่ 4-7-8 เสมอ",
+    "customPatternTitle": "กำหนดเอง (วินาที)",
+    "applyCustom": "ใช้งาน",
+    "restorePreset": "ค่าเริ่มต้น",
+    "customApplied": "บันทึกแล้ว",
+    "presetRestored": "คืนค่าแล้ว",
+    "hapticsAndAudioHint": "**หมายเหตุ:** การสั่นทำงานบนเบราว์เซอร์ Android ที่รองรับ",
+    "statsTitle": "บันทึกการฝึก",
+    "statToday": "วันนี้",
+    "statSessions": "ครั้ง",
+    "statMinutes": "นาที",
+    "statStreak": "ต่อเนื่อง",
+    "noLogsYet": "ยังไม่มีบันทึก",
+    "exportBackup": "ส่งออก JSON",
+    "importBackup": "นำเข้า JSON",
+    "clearLog": "ล้างบันทึก",
+    "logCleared": "ล้างแล้ว",
+    "backupExported": "ดาวน์โหลดไฟล์สำรองแล้ว",
+    "backupImported": "กู้คืนแล้ว",
+    "backupInvalid": "ไฟล์ JSON ไม่ถูกต้อง",
+    "privacyHint": "ข้อมูลทั้งหมดอยู่ **ในเครื่องนี้เท่านั้น**",
+    "guidePatternsTitle": "วิธีการฝึก",
+    "guide478": "**4-7-8:** เข้า 4 วิ กลั้น 7 วิ ออก 8 วิ",
+    "guideBox": "**กล่อง:** 4-4-4-4 วิ เพื่อสมาธิที่มั่นคง",
+    "guideCoherent": "**สมดุล:** เข้าและออกอย่างละ 5.5 วิ",
+    "guideWimhof": "**Wim Hof:** หายใจลึก 30 ครั้ง กลั้น และพักฟื้น 15 วิ **ความปลอดภัย:** นั่งหรือนอนเท่านั้น",
+    "guideShortcuts": "**คีย์ลัด:** Space เริ่ม/พัก, R รีเซ็ต, M ปิดเสียง, 1–4 โหมด, ? ช่วยเหลือ, Ctrl+S บันทึก",
+    "moreApps": "ดูแอปอื่นของ TaiOne ↗",
+    "moreAppsAria": "ดูแอปอื่นของ TaiOne (แท็บใหม่)",
+    "errorFallback": "เกิดข้อผิดพลาดที่ไม่คาดคิด",
+    "resetSettings": "รีเซ็ต",
+    "undo": "เลิกทำ"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+  if (base === 'zh') {
+    if (parts.includes('hant')) return 'zh-TW';
+    if (parts.includes('hans')) return 'zh-CN';
+    return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
+  }
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const STORAGE_PREFIX = 'breath-pacer.';
+const LANG_KEY = STORAGE_PREFIX + 'language';
+const PREFS_KEY = STORAGE_PREFIX + 'prefs.v1';
+const LOGS_KEY = STORAGE_PREFIX + 'logs.v1';
+const SCHEMA_VERSION = 1;
+const RING_CIRCUMFERENCE = 2 * Math.PI * 106; // ~666.02
+
+const DEFAULT_PRESETS = Object.freeze({
+  '478': { inhale: 4, holdIn: 7, exhale: 8, holdOut: 0, rounds: 4 },
+  box: { inhale: 4, holdIn: 4, exhale: 4, holdOut: 4, rounds: 6 },
+  coherent: { inhale: 5.5, holdIn: 0, exhale: 5.5, holdOut: 0, rounds: 10 },
+  wimhof: { breaths: 30, breathPace: 2.2, recoveryHold: 15, rounds: 3 }
+});
+
+const MODE_ORDER = ['478', 'box', 'coherent', 'wimhof'];
+
+const defaultPrefs = () => ({
+  schemaVersion: SCHEMA_VERSION,
+  mode: '478',
+  soundStyle: 'bowl', // 'bowl' | 'tone' | 'off'
+  muted: false,
+  haptics: true,
+  wakeLock: true,
+  theme: 'light', // 'light' | 'dark' | 'system'
+  startup: 'last', // 'last' | 'default'
+  presets: {
+    '478': { ...DEFAULT_PRESETS['478'] },
+    box: { ...DEFAULT_PRESETS.box },
+    coherent: { ...DEFAULT_PRESETS.coherent },
+    wimhof: { ...DEFAULT_PRESETS.wimhof }
+  }
+});
+
+// Safe persistent storage wrappers (never throw in restricted/private Safari modes).
+function readJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem('archive:breath-pacer:v001:' + key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJson(key, value) {
+  try {
+    localStorage.setItem('archive:breath-pacer:v001:' + key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function clampNum(value, min, max, fallback, allowHalf = false) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return fallback;
+  const clamped = Math.max(min, Math.min(max, n));
+  return allowHalf ? Math.round(clamped * 2) / 2 : Math.round(clamped);
+}
+
+function sanitizePrefs(raw) {
+  const base = defaultPrefs();
+  if (!raw || typeof raw !== 'object') return base;
+  if (MODE_ORDER.includes(raw.mode)) base.mode = raw.mode;
+  if (['bowl', 'tone', 'off'].includes(raw.soundStyle)) base.soundStyle = raw.soundStyle;
+  base.muted = Boolean(raw.muted);
+  if (typeof raw.haptics === 'boolean') base.haptics = raw.haptics;
+  if (typeof raw.wakeLock === 'boolean') base.wakeLock = raw.wakeLock;
+  if (['light', 'dark', 'system'].includes(raw.theme)) base.theme = raw.theme;
+  if (['last', 'default'].includes(raw.startup)) base.startup = raw.startup;
+  const p = raw.presets && typeof raw.presets === 'object' ? raw.presets : {};
+  for (const mode of ['478', 'box', 'coherent']) {
+    const saved = p[mode];
+    const def = DEFAULT_PRESETS[mode];
+    if (saved && typeof saved === 'object') {
+      base.presets[mode] = {
+        inhale: clampNum(saved.inhale, 1, 20, def.inhale, true),
+        holdIn: clampNum(saved.holdIn, 0, 20, def.holdIn, true),
+        exhale: clampNum(saved.exhale, 1, 20, def.exhale, true),
+        holdOut: clampNum(saved.holdOut, 0, 20, def.holdOut, true),
+        rounds: clampNum(saved.rounds, 1, 20, def.rounds, false)
+      };
+    }
+  }
+  if (p.wimhof && typeof p.wimhof === 'object') {
+    const def = DEFAULT_PRESETS.wimhof;
+    base.presets.wimhof = {
+      breaths: clampNum(p.wimhof.breaths, 10, 40, def.breaths, false),
+      breathPace: clampNum(p.wimhof.breathPace, 1.6, 3.6, def.breathPace, true),
+      recoveryHold: clampNum(p.wimhof.recoveryHold, 10, 30, def.recoveryHold, false),
+      rounds: clampNum(p.wimhof.rounds, 1, 5, def.rounds, false)
+    };
+  }
+  return base;
+}
+
+function sanitizeLogs(raw) {
+  if (!raw || typeof raw !== 'object') return [];
+  const items = Array.isArray(raw.entries) ? raw.entries : (Array.isArray(raw) ? raw : []);
+  const clean = [];
+  for (const item of items) {
+    if (!item || typeof item !== 'object') continue;
+    const mode = MODE_ORDER.includes(item.mode) ? item.mode : null;
+    const ts = Number(item.ts);
+    const seconds = clampNum(item.seconds, 1, 7200, 0, false);
+    const rounds = clampNum(item.rounds, 1, 50, 0, false);
+    if (!mode || !Number.isFinite(ts) || ts <= 0 || seconds <= 0 || rounds <= 0) continue;
+    clean.push({
+      id: typeof item.id === 'string' && item.id ? item.id.slice(0, 40) : String(ts) + '-' + clean.length,
+      ts,
+      mode,
+      rounds,
+      seconds,
+      pattern: typeof item.pattern === 'string' ? item.pattern.slice(0, 24) : ''
+    });
+  }
+  clean.sort((a, b) => b.ts - a.ts);
+  return clean.slice(0, 300);
+}
+
+// Parse optional URL hash preset (#mode=box&rounds=6&inhale=4...). Never auto-plays sound.
+function parseHashPreset() {
+  try {
+    const hash = location.hash ? location.hash.slice(1) : '';
+    if (!hash) return null;
+    const params = new URLSearchParams(hash);
+    const mode = params.get('mode');
+    if (!mode || !MODE_ORDER.includes(mode)) return null;
+    const out = { mode };
+    const rounds = params.get('rounds');
+    if (rounds !== null) out.rounds = clampNum(rounds, 1, mode === 'wimhof' ? 5 : 20, DEFAULT_PRESETS[mode].rounds, false);
+    if (mode !== 'wimhof') {
+      for (const k of ['inhale', 'holdIn', 'exhale', 'holdOut']) {
+        if (params.get(k) !== null) {
+          const min = (k === 'inhale' || k === 'exhale') ? 1 : 0;
+          out[k] = clampNum(params.get(k), min, 20, DEFAULT_PRESETS[mode][k], true);
+        }
+      }
+    }
+    return out;
+  } catch {
+    return null;
+  }
+}
+
+// Application state
+const savedPrefsRaw = readJson(PREFS_KEY, null);
+let prefs = sanitizePrefs(savedPrefsRaw);
+if (prefs.startup === 'default') {
+  prefs.mode = '478';
+}
+let logs = sanitizeLogs(readJson(LOGS_KEY, { schemaVersion: SCHEMA_VERSION, entries: [] }));
+let activeHashOverride = parseHashPreset();
+let currentMode = activeHashOverride?.mode || prefs.mode;
+let activeCustom = activeHashOverride ? { ...prefs.presets[currentMode], ...activeHashOverride } : null;
+
+// Session state machine (exposed cleanly via isSessionActive for site.js update guard)
+const session = {
+  status: 'idle', // 'idle' | 'running' | 'paused' | 'complete'
+  mode: currentMode,
+  steps: [],
+  stepIndex: 0,
+  stepElapsedMs: 0,
+  round: 1,
+  totalRounds: 4,
+  totalElapsedMs: 0,
+  lastTickMs: 0,
+  rafId: 0,
+  retentionElapsedMs: 0,
+  breathIndex: 1,
+  breathCount: 30,
+  breathSubPhase: 'inhale',
+  lastCueKey: '',
+  wimhofPhase: 'breathing', // 'breathing' | 'retention' | 'recovery'
+  wimhofHoldLog: []
+};
+
+function isSessionActive() {
+  return session.status === 'running' || session.status === 'paused';
+}
+window.__breathPacerBusy = isSessionActive;
+
+// DOM references
+const language = el('language');
+const dialog = el('helpDialog');
+const toast = el('toast');
+const toastText = el('toastText');
+const toastUndo = el('toastUndo');
+const pacerArea = el('pacerArea');
+const ringArc = el('ringArc');
+const phaseLabel = el('phaseLabel');
+const phaseValue = el('phaseValue');
+const phaseHint = el('phaseHint');
+const modeSubtitle = el('modeSubtitle');
+const sessionProgress = el('sessionProgress');
+const sessionMeta = el('sessionMeta');
+const safetyNote = el('safetyNote');
+const primaryAction = el('primaryAction');
+const resetBtn = el('resetBtn');
+const soundToggle = el('soundToggle');
+const iconSoundOn = el('iconSoundOn');
+const iconSoundOff = el('iconSoundOff');
+const statusLine = el('statusLine');
+const errorBanner = el('errorBanner');
+
+// Toast / Undo (Top Layer popover="manual", R098 + R099)
+let toastTimer = 0;
+let undoHandler = null;
+function hideToast() {
+  clearTimeout(toastTimer);
+  undoHandler = null;
+  toastUndo.hidden = true;
+  toast.classList.remove('show');
+  if (typeof toast.hidePopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+  }
+}
+
+function showToast(message, options = {}) {
+  const durationMs = options.durationMs || (options.onUndo ? 4500 : 1800);
+  clearTimeout(toastTimer);
+  toastText.textContent = String(message ?? '');
+  if (typeof options.onUndo === 'function') {
+    undoHandler = options.onUndo;
+    toastUndo.hidden = false;
+  } else {
+    undoHandler = null;
+    toastUndo.hidden = true;
+  }
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(hideToast, durationMs);
+}
+
+toastUndo.onclick = () => {
+  const fn = undoHandler;
+  hideToast();
+  if (fn) fn();
+};
+
+// Localization helpers
+let langChoice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { langChoice ||= matchLanguage(localStorage.getItem('archive:breath-pacer:v001:' + LANG_KEY)); } catch {}
+
+function currentLang() {
+  return langChoice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function tr(key, vars) {
+  const code = currentLang();
+  const dict = messages[code] || messages.en;
+  let text = dict[key] ?? messages.en[key] ?? key;
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      text = text.replaceAll('{' + k + '}', String(v));
+    }
+  }
+  return text;
+}
+
+// Render **bold** safely with DOM nodes (no innerHTML).
+function setRichText(node, raw) {
+  if (!node) return;
+  const parts = String(raw || '').split(/(\*\*[^*]+\*\*)/g);
+  node.replaceChildren();
+  for (const part of parts) {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      const strong = document.createElement('strong');
+      strong.textContent = part.slice(2, -2);
+      node.append(strong);
+    } else if (part) {
+      node.append(document.createTextNode(part));
+    }
+  }
+}
+
+// Audio engine (pure Web Audio synthesis; zero silent keep-alive audio!).
+let audioCtx = null;
+function ensureAudio() {
+  if (prefs.muted || prefs.soundStyle === 'off') return null;
+  const Ctor = window.AudioContext || window.webkitAudioContext;
+  if (!Ctor) return null;
+  try {
+    if (!audioCtx) audioCtx = new Ctor();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  } catch {
+    return null;
+  }
+}
+
+function playTone(freq, durationSec, peakGain, harmonics = []) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime + 0.005;
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.linearRampToValueAtTime(peakGain, now + 0.035);
+    master.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+    master.connect(ctx.destination);
+
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    osc.connect(master);
+    osc.start(now);
+    osc.stop(now + durationSec + 0.05);
+
+    for (const [ratio, gainRatio] of harmonics) {
+      const hOsc = ctx.createOscillator();
+      const hGain = ctx.createGain();
+      hOsc.type = 'sine';
+      hOsc.frequency.setValueAtTime(freq * ratio, now);
+      hGain.gain.setValueAtTime(gainRatio, now);
+      hOsc.connect(hGain);
+      hGain.connect(master);
+      hOsc.start(now);
+      hOsc.stop(now + durationSec + 0.05);
+    }
+  } catch { /* Audio blocked or unavailable on device */ }
+}
+
+function playCue(kind) {
+  // Haptics (Android Chrome etc.; safely no-op on iOS Safari)
+  if (prefs.haptics && navigator.vibrate) {
+    try {
+      if (kind === 'inhale') navigator.vibrate(24);
+      else if (kind === 'hold' || kind === 'holdOut' || kind === 'retention') navigator.vibrate([16, 55, 16]);
+      else if (kind === 'exhale') navigator.vibrate(36);
+      else if (kind === 'recovery') navigator.vibrate([26, 50, 26]);
+      else if (kind === 'complete') navigator.vibrate([30, 80, 30, 80, 50]);
+    } catch {}
+  }
+
+  if (prefs.muted || prefs.soundStyle === 'off') return;
+  if (prefs.soundStyle === 'bowl') {
+    if (kind === 'inhale') playTone(264, 1.35, 0.14, [[2.0, 0.18], [2.76, 0.07]]);
+    else if (kind === 'hold' || kind === 'retention') playTone(352, 0.9, 0.09, [[2.0, 0.12]]);
+    else if (kind === 'exhale') playTone(198, 1.5, 0.13, [[2.0, 0.12]]);
+    else if (kind === 'holdOut') playTone(176, 0.85, 0.08, [[2.0, 0.1]]);
+    else if (kind === 'recovery') playTone(330, 1.6, 0.14, [[2.0, 0.18]]);
+    else if (kind === 'complete') {
+      playTone(264, 2.1, 0.12, [[1.5, 0.25], [2.0, 0.15]]);
+      setTimeout(() => playTone(396, 1.9, 0.09, [[2.0, 0.1]]), 220);
+    } else if (kind === 'breathPulse') {
+      playTone(220, 0.36, 0.06);
+    }
+  } else {
+    if (kind === 'inhale') playTone(392, 0.45, 0.11);
+    else if (kind === 'hold' || kind === 'retention') playTone(440, 0.3, 0.07);
+    else if (kind === 'exhale') playTone(330, 0.5, 0.1);
+    else if (kind === 'holdOut') playTone(293.66, 0.32, 0.065);
+    else if (kind === 'recovery') playTone(493.88, 0.65, 0.1);
+    else if (kind === 'complete') {
+      playTone(392, 0.6, 0.1);
+      setTimeout(() => playTone(523.25, 0.9, 0.09), 180);
+    } else if (kind === 'breathPulse') {
+      playTone(330, 0.2, 0.045);
+    }
+  }
+}
+
+// Wake Lock (never uses silent audio fallback!)
+let wakeLockSentinel = null;
+async function requestWakeLock() {
+  if (!prefs.wakeLock || !navigator.wakeLock || document.visibilityState !== 'visible') return;
+  if (wakeLockSentinel && !wakeLockSentinel.released) return;
+  try {
+    wakeLockSentinel = await navigator.wakeLock.request('screen');
+  } catch { /* Unsupported or rejected by battery saver */ }
+}
+
+function releaseWakeLock() {
+  if (wakeLockSentinel) {
+    try { wakeLockSentinel.release().catch(() => {}); } catch {}
+    wakeLockSentinel = null;
+  }
+}
+
+// Preset helpers
+function getPreset(mode = currentMode) {
+  if (activeCustom && activeCustom.mode === mode) return activeCustom;
+  return prefs.presets[mode] || DEFAULT_PRESETS[mode];
+}
+
+function buildSteps(preset) {
+  const steps = [];
+  if (preset.inhale > 0) steps.push({ phase: 'inhale', duration: preset.inhale });
+  if (preset.holdIn > 0) steps.push({ phase: 'hold', duration: preset.holdIn });
+  if (preset.exhale > 0) steps.push({ phase: 'exhale', duration: preset.exhale });
+  if (preset.holdOut > 0) steps.push({ phase: 'holdOut', duration: preset.holdOut });
+  return steps;
+}
+
+function formatSec(n) {
+  return Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, '');
+}
+
+function formatPatternText(mode, preset) {
+  if (mode === 'wimhof') {
+    return `${preset.breaths}× · ${tr('retentionShort')} · ${preset.recoveryHold}s`;
+  }
+  return `${formatSec(preset.inhale)} · ${formatSec(preset.holdIn)} · ${formatSec(preset.exhale)} · ${formatSec(preset.holdOut)}`;
+}
+
+function formatDuration(totalSec) {
+  const s = Math.max(0, Math.round(totalSec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  if (m === 0) return tr('durSec', { s });
+  if (r === 0) return tr('durMin', { m });
+  return tr('durMinSec', { m, s: r });
+}
+
+function formatClock(ms) {
+  const totalSec = Math.max(0, Math.floor(ms / 1000));
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function estimateTotalSeconds(mode, preset) {
+  if (mode === 'wimhof') {
+    return Math.round(preset.rounds * (preset.breaths * preset.breathPace + 45 + preset.recoveryHold));
+  }
+  const perRound = preset.inhale + preset.holdIn + preset.exhale + preset.holdOut;
+  return Math.round(perRound * preset.rounds);
+}
+
+// Visual rendering
+function setRingVisual(phase, progress01, scale01) {
+  pacerArea.dataset.phase = phase;
+  const clampedProg = Math.max(0, Math.min(1, progress01));
+  ringArc.style.strokeDashoffset = String((RING_CIRCUMFERENCE * (1 - clampedProg)).toFixed(2));
+  const scale = 0.72 + Math.max(0, Math.min(1, scale01)) * 0.32;
+  const glowScale = 0.66 + Math.max(0, Math.min(1, scale01)) * 0.42;
+  pacerArea.style.setProperty('--scale', scale.toFixed(3));
+  pacerArea.style.setProperty('--glow-scale', glowScale.toFixed(3));
+}
+
+function easeInOutSine(t) {
+  return -(Math.cos(Math.PI * Math.max(0, Math.min(1, t))) - 1) / 2;
+}
+
+function renderSessionUI() {
+  const mode = session.mode;
+  const preset = getPreset(mode);
+
+  // Mode tabs
+  for (const btn of document.querySelectorAll('.mode-tab')) {
+    btn.setAttribute('aria-selected', btn.dataset.mode === currentMode ? 'true' : 'false');
+  }
+
+  // Subtitle and Wim Hof safety note
+  const subtitleMap = {
+    '478': 'mode478Desc',
+    box: 'modeBoxDesc',
+    coherent: 'modeCoherentDesc',
+    wimhof: 'modeWimhofDesc'
+  };
+  modeSubtitle.textContent = tr(subtitleMap[currentMode]);
+  safetyNote.hidden = currentMode !== 'wimhof';
+
+  // Sound toggle state
+  const isMuted = prefs.muted || prefs.soundStyle === 'off';
+  soundToggle.setAttribute('aria-pressed', isMuted ? 'false' : 'true');
+  soundToggle.setAttribute('aria-label', tr(isMuted ? 'soundOffLabel' : 'soundOnLabel'));
+  iconSoundOn.hidden = isMuted;
+  iconSoundOff.hidden = !isMuted;
+
+  // Controls
+  resetBtn.disabled = session.status === 'idle' && session.totalElapsedMs === 0;
+  if (session.status === 'idle') {
+    primaryAction.textContent = tr('start');
+    pacerArea.setAttribute('aria-label', tr('start'));
+    const patText = formatPatternText(currentMode, preset);
+    phaseLabel.textContent = tr('phaseReady');
+    phaseValue.textContent = currentMode === 'wimhof' ? String(preset.breaths) : formatSec(preset.inhale);
+    phaseHint.textContent = patText;
+    sessionProgress.textContent = tr('roundStatus', { cur: 0, total: preset.rounds });
+    sessionMeta.textContent = (currentMode === 'wimhof' ? '~' : '') + formatDuration(estimateTotalSeconds(currentMode, preset));
+    setRingVisual('idle', 0, 0.16);
+    statusLine.textContent = '';
+    return;
+  }
+
+  if (session.status === 'complete') {
+    primaryAction.textContent = tr('restartSession');
+    pacerArea.setAttribute('aria-label', tr('restartSession'));
+    phaseLabel.textContent = tr('phaseComplete');
+    phaseValue.textContent = formatClock(session.totalElapsedMs);
+    phaseHint.textContent = tr('roundDoneHint', { total: session.totalRounds });
+    sessionProgress.textContent = tr('roundStatus', { cur: session.totalRounds, total: session.totalRounds });
+    sessionMeta.textContent = tr('savedLocally');
+    setRingVisual('complete', 1, 0.55);
+    statusLine.textContent = tr('completeMessage');
+    return;
+  }
+
+  // Running or paused
+  if (session.mode === 'wimhof' && session.wimhofPhase === 'retention' && session.status === 'running') {
+    primaryAction.textContent = tr('finishHold');
+    pacerArea.setAttribute('aria-label', tr('finishHold'));
+  } else if (session.status === 'running') {
+    primaryAction.textContent = tr('pause');
+    pacerArea.setAttribute('aria-label', tr('pause'));
+  } else {
+    primaryAction.textContent = tr('resume');
+    pacerArea.setAttribute('aria-label', tr('resume'));
+  }
+
+  sessionProgress.textContent = tr('roundStatus', { cur: session.round, total: session.totalRounds });
+  sessionMeta.textContent = formatClock(session.totalElapsedMs);
+
+  if (session.mode === 'wimhof') {
+    if (session.wimhofPhase === 'breathing') {
+      const halfMs = (preset.breathPace * 1000) / 2;
+      const inCycleMs = session.stepElapsedMs % (preset.breathPace * 1000);
+      const isInhale = inCycleMs < halfMs;
+      const t = isInhale ? inCycleMs / halfMs : (inCycleMs - halfMs) / halfMs;
+      const scale01 = isInhale ? easeInOutSine(t) : 1 - easeInOutSine(t);
+      const prog = Math.min(1, (session.breathIndex - 1 + inCycleMs / (preset.breathPace * 1000)) / session.breathCount);
+      phaseLabel.textContent = tr(isInhale ? 'phasePowerIn' : 'phasePowerOut');
+      phaseValue.textContent = `${session.breathIndex}/${session.breathCount}`;
+      phaseHint.textContent = tr('wimhofHintBreathing');
+      setRingVisual(isInhale ? 'inhale' : 'exhale', prog, scale01);
+    } else if (session.wimhofPhase === 'retention') {
+      phaseLabel.textContent = tr('phaseRetention');
+      phaseValue.textContent = formatClock(session.retentionElapsedMs);
+      phaseHint.textContent = tr('wimhofHintRetention');
+      const pulse = 0.08 + 0.06 * Math.sin(session.retentionElapsedMs / 1000);
+      setRingVisual('retention', Math.min(1, session.retentionElapsedMs / 120000), pulse);
+    } else {
+      const totalMs = preset.recoveryHold * 1000;
+      const rem = Math.max(0, (totalMs - session.stepElapsedMs) / 1000);
+      const prog = Math.min(1, session.stepElapsedMs / totalMs);
+      phaseLabel.textContent = tr('phaseRecovery');
+      phaseValue.textContent = String(Math.ceil(rem));
+      phaseHint.textContent = tr('wimhofHintRecovery');
+      setRingVisual('recovery', prog, 0.92);
+    }
+  } else {
+    const step = session.steps[session.stepIndex];
+    if (!step) return;
+    const totalMs = step.duration * 1000;
+    const prog = Math.min(1, session.stepElapsedMs / totalMs);
+    const remSec = Math.max(0, (totalMs - session.stepElapsedMs) / 1000);
+    const phaseTextMap = {
+      inhale: 'phaseInhale',
+      hold: 'phaseHold',
+      exhale: 'phaseExhale',
+      holdOut: 'phaseHoldOut'
+    };
+    let scale01 = 0.2;
+    if (step.phase === 'inhale') scale01 = easeInOutSine(prog);
+    else if (step.phase === 'hold') scale01 = 1;
+    else if (step.phase === 'exhale') scale01 = 1 - easeInOutSine(prog);
+    else scale01 = 0.08;
+    phaseLabel.textContent = tr(phaseTextMap[step.phase]);
+    phaseValue.textContent = remSec < 1 && remSec > 0 ? remSec.toFixed(1) : String(Math.max(1, Math.ceil(remSec)));
+    phaseHint.textContent = formatPatternText(mode, preset);
+    setRingVisual(step.phase, prog, scale01);
+  }
+}
+
+// Core timing loop (paused cleanly when hidden or paused -> zero wasted CPU)
+function stopLoop() {
+  if (session.rafId) {
+    cancelAnimationFrame(session.rafId);
+    session.rafId = 0;
+  }
+}
+
+function finishSession() {
+  stopLoop();
+  releaseWakeLock();
+  session.status = 'complete';
+  playCue('complete');
+
+  const preset = getPreset(session.mode);
+  const seconds = Math.max(1, Math.round(session.totalElapsedMs / 1000));
+  const entry = {
+    id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+    ts: Date.now(),
+    mode: session.mode,
+    rounds: session.totalRounds,
+    seconds,
+    pattern: formatPatternText(session.mode, preset)
+  };
+  logs.unshift(entry);
+  logs = logs.slice(0, 300);
+  writeJson(LOGS_KEY, { schemaVersion: SCHEMA_VERSION, entries: logs });
+  renderLogs();
+  renderSessionUI();
+}
+
+function advanceTimedStep(deltaMs) {
+  session.stepElapsedMs += deltaMs;
+  while (session.status === 'running') {
+    const step = session.steps[session.stepIndex];
+    if (!step) { finishSession(); return; }
+    const totalMs = step.duration * 1000;
+    if (session.stepElapsedMs < totalMs) break;
+    session.stepElapsedMs -= totalMs;
+    session.stepIndex += 1;
+    if (session.stepIndex >= session.steps.length) {
+      if (session.round >= session.totalRounds) {
+        finishSession();
+        return;
+      }
+      session.round += 1;
+      session.stepIndex = 0;
+    }
+    const nextStep = session.steps[session.stepIndex];
+    if (nextStep) playCue(nextStep.phase);
+  }
+}
+
+function advanceWimHof(deltaMs) {
+  const preset = getPreset('wimhof');
+  if (session.wimhofPhase === 'breathing') {
+    session.stepElapsedMs += deltaMs;
+    const cycleMs = preset.breathPace * 1000;
+    const completedCycles = Math.floor(session.stepElapsedMs / cycleMs);
+    const nextIdx = completedCycles + 1;
+    if (nextIdx > session.breathCount) {
+      session.wimhofPhase = 'retention';
+      session.retentionElapsedMs = 0;
+      session.stepElapsedMs = 0;
+      playCue('retention');
+      return;
+    }
+    const inCycleMs = session.stepElapsedMs % cycleMs;
+    const sub = inCycleMs < cycleMs / 2 ? 'inhale' : 'exhale';
+    const cueKey = nextIdx + ':' + sub;
+    if (nextIdx !== session.breathIndex || sub !== session.breathSubPhase) {
+      session.breathIndex = nextIdx;
+      session.breathSubPhase = sub;
+      if (cueKey !== session.lastCueKey && sub === 'inhale') {
+        session.lastCueKey = cueKey;
+        playCue('breathPulse');
+      }
+    }
+  } else if (session.wimhofPhase === 'retention') {
+    session.retentionElapsedMs += deltaMs;
+  } else {
+    session.stepElapsedMs += deltaMs;
+    if (session.stepElapsedMs >= preset.recoveryHold * 1000) {
+      session.stepElapsedMs = 0;
+      if (session.round >= session.totalRounds) {
+        finishSession();
+        return;
+      }
+      session.round += 1;
+      session.wimhofPhase = 'breathing';
+      session.breathIndex = 1;
+      session.breathSubPhase = 'inhale';
+      session.lastCueKey = '1:inhale';
+      playCue('inhale');
+    }
+  }
+}
+
+function tick(now) {
+  if (session.status !== 'running') { session.rafId = 0; return; }
+  const delta = Math.max(0, Math.min(250, now - session.lastTickMs));
+  session.lastTickMs = now;
+  session.totalElapsedMs += delta;
+
+  if (session.mode === 'wimhof') advanceWimHof(delta);
+  else advanceTimedStep(delta);
+
+  if (session.status === 'running') {
+    renderSessionUI();
+    session.rafId = requestAnimationFrame(tick);
+  }
+}
+
+function startSession() {
+  ensureAudio();
+  const preset = getPreset(currentMode);
+  session.mode = currentMode;
+  session.round = 1;
+  session.totalRounds = preset.rounds;
+  session.totalElapsedMs = 0;
+  session.stepElapsedMs = 0;
+  session.retentionElapsedMs = 0;
+  session.wimhofHoldLog = [];
+  session.status = 'running';
+  session.lastTickMs = performance.now();
+  statusLine.textContent = '';
+
+  if (currentMode === 'wimhof') {
+    session.wimhofPhase = 'breathing';
+    session.breathIndex = 1;
+    session.breathCount = preset.breaths;
+    session.breathSubPhase = 'inhale';
+    session.lastCueKey = '1:inhale';
+    playCue('inhale');
+  } else {
+    session.steps = buildSteps(preset);
+    session.stepIndex = 0;
+    playCue(session.steps[0]?.phase || 'inhale');
+  }
+
+  requestWakeLock();
+  renderSessionUI();
+  stopLoop();
+  session.rafId = requestAnimationFrame(tick);
+}
+
+function pauseSession(reasonKey) {
+  if (session.status !== 'running') return;
+  stopLoop();
+  releaseWakeLock();
+  session.status = 'paused';
+  renderSessionUI();
+  if (reasonKey) statusLine.textContent = tr(reasonKey);
+}
+
+function resumeSession() {
+  if (session.status !== 'paused') return;
+  ensureAudio();
+  session.status = 'running';
+  session.lastTickMs = performance.now();
+  statusLine.textContent = '';
+  requestWakeLock();
+  renderSessionUI();
+  stopLoop();
+  session.rafId = requestAnimationFrame(tick);
+}
+
+function endWimHofRetention() {
+  if (session.mode !== 'wimhof' || session.wimhofPhase !== 'retention') return;
+  session.wimhofHoldLog.push(Math.round(session.retentionElapsedMs / 1000));
+  session.wimhofPhase = 'recovery';
+  session.stepElapsedMs = 0;
+  playCue('recovery');
+  renderSessionUI();
+}
+
+function handlePrimaryAction() {
+  if (session.status === 'idle' || session.status === 'complete') {
+    startSession();
+  } else if (session.status === 'running') {
+    if (session.mode === 'wimhof' && session.wimhofPhase === 'retention') endWimHofRetention();
+    else pauseSession('pausedHint');
+  } else if (session.status === 'paused') {
+    resumeSession();
+  }
+}
+
+function resetSession(withUndo = false) {
+  const snapshot = isSessionActive() ? {
+    status: 'paused',
+    mode: session.mode,
+    steps: session.steps.slice(),
+    stepIndex: session.stepIndex,
+    stepElapsedMs: session.stepElapsedMs,
+    round: session.round,
+    totalRounds: session.totalRounds,
+    totalElapsedMs: session.totalElapsedMs,
+    retentionElapsedMs: session.retentionElapsedMs,
+    breathIndex: session.breathIndex,
+    breathCount: session.breathCount,
+    breathSubPhase: session.breathSubPhase,
+    wimhofPhase: session.wimhofPhase,
+    wimhofHoldLog: session.wimhofHoldLog.slice()
+  } : null;
+
+  stopLoop();
+  releaseWakeLock();
+  session.status = 'idle';
+  session.mode = currentMode;
+  session.stepIndex = 0;
+  session.stepElapsedMs = 0;
+  session.round = 1;
+  session.totalElapsedMs = 0;
+  session.retentionElapsedMs = 0;
+  statusLine.textContent = '';
+  renderSessionUI();
+
+  if (withUndo && snapshot && snapshot.totalElapsedMs > 1200) {
+    showToast(tr('resetDoneToast'), {
+      onUndo: () => {
+        Object.assign(session, snapshot);
+        currentMode = snapshot.mode;
+        renderSessionUI();
+      }
+    });
+  }
+}
+
+function switchMode(newMode) {
+  if (!MODE_ORDER.includes(newMode) || newMode === currentMode) return;
+  if (isSessionActive()) {
+    resetSession(true);
+  } else if (session.status === 'complete') {
+    session.status = 'idle';
+    session.totalElapsedMs = 0;
+  }
+  currentMode = newMode;
+  activeCustom = null;
+  prefs.mode = newMode;
+  savePrefs();
+  syncPrefInputs();
+  renderSessionUI();
+}
+
+// Theme & Preferences
+function applyTheme() {
+  document.documentElement.dataset.theme = prefs.theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    const isDark = prefs.theme === 'dark' ||
+      (prefs.theme === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    meta.setAttribute('content', isDark ? '#131917' : '#f4f3ed');
+  }
+}
+
+function savePrefs() {
+  prefs.schemaVersion = SCHEMA_VERSION;
+  writeJson(PREFS_KEY, prefs);
+}
+
+function syncPrefInputs() {
+  const preset = getPreset(currentMode);
+  const roundsEl = el('roundsInput');
+  roundsEl.max = currentMode === 'wimhof' ? '5' : '20';
+  roundsEl.value = String(preset.rounds);
+  el('soundStyle').value = prefs.soundStyle;
+  el('hapticsToggle').checked = prefs.haptics;
+  el('wakeLockToggle').checked = prefs.wakeLock;
+  el('themeSelect').value = prefs.theme;
+  el('startupMode').value = prefs.startup;
+
+  const customBox = el('customPatternBox');
+  customBox.hidden = currentMode === 'wimhof';
+  if (currentMode !== 'wimhof') {
+    el('inhaleInput').value = String(preset.inhale);
+    el('holdInInput').value = String(preset.holdIn);
+    el('exhaleInput').value = String(preset.exhale);
+    el('holdOutInput').value = String(preset.holdOut);
+  }
+}
+
+// Stats & Logs
+function dayStamp(ts) {
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function computeStats() {
+  const today = dayStamp(Date.now());
+  let todayCount = 0;
+  let totalSec = 0;
+  const days = new Set();
+  for (const item of logs) {
+    const ds = dayStamp(item.ts);
+    days.add(ds);
+    if (ds === today) todayCount += 1;
+    totalSec += item.seconds;
+  }
+  let streak = 0;
+  const cursor = new Date();
+  if (!days.has(dayStamp(cursor.getTime()))) cursor.setDate(cursor.getDate() - 1);
+  while (days.has(dayStamp(cursor.getTime()))) {
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return {
+    today: todayCount,
+    total: logs.length,
+    minutes: Math.round(totalSec / 60),
+    streak
+  };
+}
+
+function modeShortLabel(mode) {
+  const map = { '478': 'mode478Short', box: 'modeBoxShort', coherent: 'modeCoherentShort', wimhof: 'modeWimhofShort' };
+  return tr(map[mode] || 'mode478Short');
+}
+
+function renderLogs() {
+  const stats = computeStats();
+  el('statToday').textContent = String(stats.today);
+  el('statTotal').textContent = String(stats.total);
+  el('statMinutes').textContent = String(stats.minutes);
+  el('statStreak').textContent = String(stats.streak);
+
+  const list = el('recentLog');
+  list.replaceChildren();
+  if (!logs.length) {
+    const li = document.createElement('li');
+    li.textContent = tr('noLogsYet');
+    list.append(li);
+    return;
+  }
+  for (const item of logs.slice(0, 5)) {
+    const li = document.createElement('li');
+    const left = document.createElement('strong');
+    left.textContent = `${modeShortLabel(item.mode)} · ${item.rounds}×`;
+    const right = document.createElement('span');
+    right.dir = 'ltr';
+    const d = new Date(item.ts);
+    const datePart = `${d.getMonth() + 1}/${d.getDate()}`;
+    right.textContent = `${datePart} · ${formatDuration(item.seconds)}`;
+    li.append(left, right);
+    list.append(li);
+  }
+}
+
+// Export / Import JSON Backup
+function exportBackup() {
+  const payload = {
+    app: 'breath-pacer',
+    schemaVersion: SCHEMA_VERSION,
+    exportedAt: new Date().toISOString(),
+    prefs,
+    entries: logs
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.setAttribute('href', url);
+  a.download = `breath-pacer-backup-${dayStamp(Date.now())}.json`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(tr('backupExported'));
+}
+
+function importBackupFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(String(reader.result || ''));
+      if (!data || typeof data !== 'object' || (!Array.isArray(data.entries) && !data.prefs)) {
+        showToast(tr('backupInvalid'));
+        return;
+      }
+      const prevLogs = logs.slice();
+      const prevPrefs = sanitizePrefs(prefs);
+      if (data.prefs) {
+        prefs = sanitizePrefs(data.prefs);
+        savePrefs();
+        applyTheme();
+        syncPrefInputs();
+      }
+      if (Array.isArray(data.entries)) {
+        const merged = sanitizeLogs({ entries: [...data.entries, ...logs] });
+        const seen = new Set();
+        logs = merged.filter(e => {
+          if (seen.has(e.id)) return false;
+          seen.add(e.id);
+          return true;
+        }).slice(0, 300);
+        writeJson(LOGS_KEY, { schemaVersion: SCHEMA_VERSION, entries: logs });
+      }
+      renderLogs();
+      renderSessionUI();
+      showToast(tr('backupImported'), {
+        onUndo: () => {
+          logs = prevLogs;
+          prefs = prevPrefs;
+          savePrefs();
+          writeJson(LOGS_KEY, { schemaVersion: SCHEMA_VERSION, entries: logs });
+          applyTheme();
+          syncPrefInputs();
+          renderLogs();
+          renderSessionUI();
+        }
+      });
+    } catch {
+      showToast(tr('backupInvalid'));
+    }
+  };
+  reader.readAsText(file);
+}
+
+// Share preset link (R053: inside Help dialog for personal instant tool)
+function buildShareUrl() {
+  const preset = getPreset(currentMode);
+  const hash = new URLSearchParams();
+  hash.set('mode', currentMode);
+  hash.set('rounds', String(preset.rounds));
+  if (currentMode !== 'wimhof') {
+    hash.set('inhale', formatSec(preset.inhale));
+    hash.set('holdIn', formatSec(preset.holdIn));
+    hash.set('exhale', formatSec(preset.exhale));
+    hash.set('holdOut', formatSec(preset.holdOut));
+  }
+  const base = location.protocol === 'file:' ? 'https://peterkuo.github.io/breath-pacer/' : location.origin + location.pathname;
+  return `${base}#${hash.toString()}`;
+}
+
+async function sharePreset() {
+  const preset = getPreset(currentMode);
+  const url = buildShareUrl();
+  const summary = tr('shareSummary', {
+    app: tr('appName'),
+    mode: modeShortLabel(currentMode),
+    pattern: formatPatternText(currentMode, preset),
+    rounds: preset.rounds
+  });
+  const text = `${summary}\n${url}`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: tr('appName'), text: summary, url });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(tr('shareCopied'));
+      return;
+    } catch {}
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+    showToast(tr('shareCopied'));
+  } catch {
+    showToast(url, { durationMs: 4200 });
+  }
+}
+
+// Language setup & translation pass
+el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) {
+  language.add(new Option(text.name, code));
+}
+
+function translate() {
+  const code = currentLang();
+  const t = messages[code] || messages.en;
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  document.title = t.appName;
+  language.options[0].textContent = t.auto;
+  language.value = langChoice || 'auto';
+
+  el('language').setAttribute('aria-label', t.language);
+  el('help').setAttribute('aria-label', t.help);
+  el('help').setAttribute('title', t.help + ' (?)');
+  el('close').setAttribute('aria-label', t.close);
+  el('resetBtn').setAttribute('aria-label', t.resetLabel);
+  el('modeTabs').setAttribute('aria-label', t.patternsAria);
+  el('moreApps').setAttribute('aria-label', t.moreAppsAria);
+
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    const value = t[key] ?? messages.en[key];
+    if (value === undefined) continue;
+    if (value.includes('**')) setRichText(node, value);
+    else node.textContent = value;
+  }
+
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'breath-pacer', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+
+  renderLogs();
+  renderSessionUI();
+}
+
+// Event wiring
+language.onchange = () => {
+  langChoice = matchLanguage(language.value);
+  try {
+    if (langChoice) localStorage.setItem('archive:breath-pacer:v001:' + LANG_KEY, langChoice);
+    else localStorage.removeItem('archive:breath-pacer:v001:' + LANG_KEY);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  hideToast();
+  translate();
+};
+window.addEventListener('languagechange', () => { if (!langChoice) translate(); });
+
+el('help').onclick = () => { syncPrefInputs(); renderLogs(); dialog.showModal(); };
+el('shareBtn').onclick = () => { sharePreset(); };
+
+const MODE_BUTTONS = {
+  '478': el('mode478'),
+  box: el('modeBox'),
+  coherent: el('modeCoherent'),
+  wimhof: el('modeWimhof')
+};
+for (const [mode, btn] of Object.entries(MODE_BUTTONS)) {
+  if (btn) btn.onclick = () => switchMode(mode);
+}
+
+primaryAction.onclick = handlePrimaryAction;
+pacerArea.onclick = handlePrimaryAction;
+pacerArea.onkeydown = e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    handlePrimaryAction();
+  }
+};
+
+resetBtn.onclick = () => resetSession(true);
+
+soundToggle.onclick = () => {
+  if (prefs.soundStyle === 'off') {
+    prefs.soundStyle = 'bowl';
+    prefs.muted = false;
+  } else {
+    prefs.muted = !prefs.muted;
+  }
+  savePrefs();
+  syncPrefInputs();
+  renderSessionUI();
+  showToast(tr(prefs.muted ? 'toastMuted' : 'toastSoundOn'), { durationMs: 1200 });
+};
+
+el('roundsInput').onchange = () => {
+  const max = currentMode === 'wimhof' ? 5 : 20;
+  const val = clampNum(el('roundsInput').value, 1, max, DEFAULT_PRESETS[currentMode].rounds, false);
+  el('roundsInput').value = String(val);
+  prefs.presets[currentMode].rounds = val;
+  activeCustom = null;
+  savePrefs();
+  if (!isSessionActive()) renderSessionUI();
+};
+
+el('soundStyle').onchange = () => {
+  const val = el('soundStyle').value;
+  if (['bowl', 'tone', 'off'].includes(val)) {
+    prefs.soundStyle = val;
+    prefs.muted = val === 'off';
+    savePrefs();
+    renderSessionUI();
+  }
+};
+
+el('hapticsToggle').onchange = () => {
+  prefs.haptics = el('hapticsToggle').checked;
+  savePrefs();
+};
+
+el('wakeLockToggle').onchange = () => {
+  prefs.wakeLock = el('wakeLockToggle').checked;
+  savePrefs();
+  if (!prefs.wakeLock) releaseWakeLock();
+  else if (session.status === 'running') requestWakeLock();
+};
+
+el('themeSelect').onchange = () => {
+  const val = el('themeSelect').value;
+  if (['light', 'dark', 'system'].includes(val)) {
+    prefs.theme = val;
+    savePrefs();
+    applyTheme();
+  }
+};
+
+el('startupMode').onchange = () => {
+  const val = el('startupMode').value;
+  if (['last', 'default'].includes(val)) {
+    prefs.startup = val;
+    savePrefs();
+  }
+};
+
+el('applyCustomBtn').onclick = () => {
+  if (currentMode === 'wimhof') return;
+  const def = DEFAULT_PRESETS[currentMode];
+  prefs.presets[currentMode] = {
+    ...prefs.presets[currentMode],
+    inhale: clampNum(el('inhaleInput').value, 1, 20, def.inhale, true),
+    holdIn: clampNum(el('holdInInput').value, 0, 20, def.holdIn, true),
+    exhale: clampNum(el('exhaleInput').value, 1, 20, def.exhale, true),
+    holdOut: clampNum(el('holdOutInput').value, 0, 20, def.holdOut, true)
+  };
+  activeCustom = null;
+  savePrefs();
+  syncPrefInputs();
+  renderSessionUI();
+  showToast(tr('customApplied'));
+};
+
+el('resetPresetBtn').onclick = () => {
+  prefs.presets[currentMode] = { ...DEFAULT_PRESETS[currentMode] };
+  activeCustom = null;
+  savePrefs();
+  syncPrefInputs();
+  renderSessionUI();
+  showToast(tr('presetRestored'));
+};
+
+el('exportJsonBtn').onclick = exportBackup;
+el('importJsonInput').onchange = e => {
+  const file = e.target.files?.[0];
+  importBackupFile(file);
+  e.target.value = '';
+};
+
+el('clearLogBtn').onclick = () => {
+  if (!logs.length) {
+    showToast(tr('noLogsYet'), { durationMs: 1400 });
+    return;
+  }
+  const backup = logs.slice();
+  logs = [];
+  writeJson(LOGS_KEY, { schemaVersion: SCHEMA_VERSION, entries: logs });
+  renderLogs();
+  showToast(tr('logCleared'), {
+    onUndo: () => {
+      logs = backup;
+      writeJson(LOGS_KEY, { schemaVersion: SCHEMA_VERSION, entries: logs });
+      renderLogs();
+    }
+  });
+};
+
+// Error escape hatch (zero dead screen!)
+el('errorReset').onclick = () => {
+  try {
+    localStorage.removeItem('archive:breath-pacer:v001:' + PREFS_KEY);
+    localStorage.removeItem('archive:breath-pacer:v001:' + LANG_KEY);
+  } catch {}
+  prefs = defaultPrefs();
+  langChoice = undefined;
+  errorBanner.hidden = true;
+  applyTheme();
+  syncPrefInputs();
+  translate();
+};
+
+window.addEventListener('error', () => {
+  if (errorBanner) errorBanner.hidden = false;
+});
+window.addEventListener('unhandledrejection', () => {
+  if (errorBanner) errorBanner.hidden = false;
+});
+
+// Clean auto-pause on tab switch or screen lock
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && session.status === 'running') {
+    pauseSession('pausedBgHint');
+  }
+});
+
+// Keyboard shortcuts (do not intercept Ctrl/Meta+S which download.js handles)
+document.addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = e.target?.tagName;
+  const inField = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
+  if (e.key === '?' && !inField) {
+    e.preventDefault();
+    if (dialog.open) dialog.close();
+    else { syncPrefInputs(); renderLogs(); dialog.showModal(); }
+    return;
+  }
+  if (dialog.open || inField) return;
+  if (e.key === ' ' && tag !== 'BUTTON' && e.target !== pacerArea) {
+    e.preventDefault();
+    handlePrimaryAction();
+  } else if (e.key.toLowerCase() === 'r') {
+    if (isSessionActive() || session.totalElapsedMs > 0) resetSession(true);
+  } else if (e.key.toLowerCase() === 'm') {
+    soundToggle.click();
+  } else if (['1', '2', '3', '4'].includes(e.key)) {
+    switchMode(MODE_ORDER[Number(e.key) - 1]);
+  }
+});
+
+// System theme change listener
+if (window.matchMedia) {
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  if (mq.addEventListener) mq.addEventListener('change', () => { if (prefs.theme === 'system') applyTheme(); });
+}
+
+// Initial paint
+applyTheme();
+syncPrefInputs();
+translate();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'breath-pacer-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>
